@@ -1,10 +1,12 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { calculateDeterministicMetrics } from "../../core/metrics/calculateDeterministicMetrics";
 import type { ActiveInputSnapshot } from "../../phase2/contracts/inputFlow";
-import { MassingPreview } from "../../phase2/components/MassingPreview";
 import type { MassingDescriptor } from "../../phase2/massing/types";
 import { EngineeringSummaryPanel } from "./EngineeringSummaryPanel";
 import { buildSummaryModel } from "../summary/buildSummaryModel";
+import { MassDetailsPanel } from "./MassDetailsPanel";
+import { Phase3Viewer } from "../viewer/Phase3Viewer";
+import type { SelectedMass } from "../viewer/interactionState";
 
 interface Phase3WorkspaceProps {
   snapshot: ActiveInputSnapshot;
@@ -12,6 +14,8 @@ interface Phase3WorkspaceProps {
 }
 
 export const Phase3Workspace = ({ snapshot, massing }: Phase3WorkspaceProps) => {
+  const [selectedMass, setSelectedMass] = useState<SelectedMass | null>(null);
+
   const deterministic = useMemo(
     () => calculateDeterministicMetrics(snapshot.input),
     [snapshot.input]
@@ -28,7 +32,8 @@ export const Phase3Workspace = ({ snapshot, massing }: Phase3WorkspaceProps) => 
         Source mode: <strong>{snapshot.sourceMode}</strong>
       </p>
 
-      <MassingPreview descriptor={massing} />
+      <Phase3Viewer descriptor={massing} onSelectionChange={setSelectedMass} />
+      <MassDetailsPanel selectedMass={selectedMass} />
       <EngineeringSummaryPanel model={summaryModel} />
     </section>
   );
