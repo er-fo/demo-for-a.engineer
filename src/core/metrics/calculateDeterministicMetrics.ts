@@ -5,13 +5,10 @@ import {
   computeGrossVolume,
   computeProxyEstimate
 } from "./formulas";
-import type { DeterministicMetrics } from "./types";
+import { TRACEABILITY } from "./traceability";
+import type { DeterministicMetricsResult } from "./types";
 
-export interface DeterministicMetricsComputation {
-  metrics: DeterministicMetrics;
-}
-
-export function calculateDeterministicMetrics(input: CanonicalInput): DeterministicMetricsComputation {
+export function calculateDeterministicMetrics(input: CanonicalInput): DeterministicMetricsResult {
   const safeInput = canonicalInputSchema.parse(input);
 
   return {
@@ -32,6 +29,7 @@ export function calculateDeterministicMetrics(input: CanonicalInput): Determinis
         value: computeProxyEstimate(safeInput),
         unit: "kgCO2e"
       }
-    }
+    },
+    traceability: TRACEABILITY
   };
 }
