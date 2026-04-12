@@ -4,15 +4,23 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "test:deterministic": "vitest run tests/deterministic --reporter=dot",
     "test": "vitest run"
   },
   "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "zod": "^3.24.1"
   },
   "devDependencies": {
     "@types/node": "^22.15.3",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
     "typescript": "^5.8.3",
+    "vite": "^8.0.8",
     "vitest": "^3.1.2"
   }
 }
