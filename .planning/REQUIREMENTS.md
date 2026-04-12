@@ -21,8 +21,8 @@
 ### Massing
 
 - [x] **MASS-01**: System can generate a simple 3D building mass directly from structured inputs
-- [ ] **MASS-02**: User can view generated massing in a browser-based 3D scene
-- [ ] **MASS-03**: Viewer implementation can use That Open browser components where they improve navigation, interaction, or BIM-style scene handling without becoming the source of engineering calculations
+- [x] **MASS-02**: User can view generated massing in a browser-based 3D scene
+- [x] **MASS-03**: Viewer implementation can use That Open browser components where they improve navigation, interaction, or BIM-style scene handling without becoming the source of engineering calculations
 
 ### Engineering Metrics
 
@@ -33,9 +33,9 @@
 
 ### Transparency & Reporting
 
-- [ ] **TRAC-01**: For each computed output, user can inspect assumptions, units, and formula traceability
-- [ ] **RPRT-01**: UI can present a concise engineering summary panel suitable for stakeholder review
-- [ ] **RPRT-02**: User can export a concise report artifact capturing key inputs, outputs, assumptions, and formulas
+- [x] **TRAC-01**: For each computed output, user can inspect assumptions, units, and formula traceability
+- [x] **RPRT-01**: UI can present a concise engineering summary panel suitable for stakeholder review
+- [x] **RPRT-02**: User can export a concise report artifact capturing key inputs, outputs, assumptions, and formulas
 
 ### AI Quality & E2E
 
@@ -77,15 +77,15 @@
 | INPT-03 | Phase 4 | Pending |
 | INPT-04 | Phase 4 | Pending |
 | MASS-01 | Phase 2 | Complete |
-| MASS-02 | Phase 3 | Pending |
-| MASS-03 | Phase 3 | Pending |
+| MASS-02 | Phase 3 | Complete |
+| MASS-03 | Phase 3 | Complete |
 | METR-01 | Phase 1 | Complete |
 | METR-02 | Phase 1 | Complete |
 | METR-03 | Phase 1 | Complete |
 | METR-04 | Phase 1 | Complete |
-| TRAC-01 | Phase 3 | Pending |
-| RPRT-01 | Phase 3 | Pending |
-| RPRT-02 | Phase 3 | Pending |
+| TRAC-01 | Phase 3 | Complete |
+| RPRT-01 | Phase 3 | Complete |
+| RPRT-02 | Phase 3 | Complete |
 | AIE2-01 | Phase 4 | Pending |
 | AIE2-02 | Phase 4 | Pending |
 | AIE2-03 | Phase 4 | Pending |
@@ -97,4 +97,4 @@
 
 ---
 *Requirements defined: 2026-04-12*  
-*Last updated: 2026-04-12 after roadmap tightening and Claude Sonnet 4.6 E2E scope confirmation*
+*Last updated: 2026-04-12 after Phase 3 execution completion*

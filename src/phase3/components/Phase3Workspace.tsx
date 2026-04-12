@@ -7,6 +7,7 @@ import { buildSummaryModel } from "../summary/buildSummaryModel";
 import { MassDetailsPanel } from "./MassDetailsPanel";
 import { Phase3Viewer } from "../viewer/Phase3Viewer";
 import type { SelectedMass } from "../viewer/interactionState";
+import { ExportReportButton } from "./ExportReportButton";
 
 interface Phase3WorkspaceProps {
   snapshot: ActiveInputSnapshot;
@@ -15,6 +16,7 @@ interface Phase3WorkspaceProps {
 
 export const Phase3Workspace = ({ snapshot, massing }: Phase3WorkspaceProps) => {
   const [selectedMass, setSelectedMass] = useState<SelectedMass | null>(null);
+  const [snapshotCapture, setSnapshotCapture] = useState<(() => string) | undefined>();
 
   const deterministic = useMemo(
     () => calculateDeterministicMetrics(snapshot.input),
@@ -32,9 +34,18 @@ export const Phase3Workspace = ({ snapshot, massing }: Phase3WorkspaceProps) => 
         Source mode: <strong>{snapshot.sourceMode}</strong>
       </p>
 
-      <Phase3Viewer descriptor={massing} onSelectionChange={setSelectedMass} />
+      <Phase3Viewer
+        descriptor={massing}
+        onSelectionChange={setSelectedMass}
+        onSnapshotReady={setSnapshotCapture}
+      />
       <MassDetailsPanel selectedMass={selectedMass} />
       <EngineeringSummaryPanel model={summaryModel} />
+      <ExportReportButton
+        input={snapshot.input}
+        summary={summaryModel}
+        snapshotCapture={snapshotCapture}
+      />
     </section>
   );
 };
