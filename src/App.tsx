@@ -3,7 +3,7 @@ import type { ActiveInputSnapshot } from "./phase2/contracts/inputFlow";
 import { InputWorkspace } from "./phase2/components/InputWorkspace";
 import { generateMassing } from "./phase2/massing/generateMassing";
 import type { MassingDescriptor } from "./phase2/massing/types";
-import { MassingPreview } from "./phase2/components/MassingPreview";
+import { Phase3Workspace } from "./phase3/components/Phase3Workspace";
 
 export const App = () => {
   const [activeSnapshot, setActiveSnapshot] = useState<ActiveInputSnapshot | null>(null);
@@ -20,13 +20,7 @@ export const App = () => {
       <InputWorkspace onGenerate={onGenerate} />
 
       {activeSnapshot && massing ? (
-        <section>
-          <h2>Generated Massing</h2>
-          <p>
-            Source mode: <strong>{activeSnapshot.sourceMode}</strong>
-          </p>
-          <MassingPreview descriptor={massing} />
-        </section>
+        <Phase3Workspace snapshot={activeSnapshot} massing={massing} />
       ) : (
         <section>
           <h2>No massing generated yet</h2>
