@@ -36,7 +36,11 @@ Plans:
   2. User can manually enter required structured parameters for the chosen scenario.
   3. Submitted inputs are validated against the canonical schema and retained as the active project input set.
   4. System generates a simple 3D building mass from the active structured input set.
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 02-01-PLAN.md — Bootstrap Phase 2 browser/runtime, interface contracts, and requirement test scaffolds.
+- [ ] 02-02-PLAN.md — Implement sample/manual structured-input flow with canonical validation and explicit generate gate.
+- [ ] 02-03-PLAN.md — Implement deterministic massing generation and Three.js preview wiring from validated inputs.
 **UI hint**: yes
 **Implementation note**: This phase may use basic Three.js-only generated geometry first. That Open integration belongs where it adds browser BIM/viewer value, not where it would blur deterministic domain logic.
 
