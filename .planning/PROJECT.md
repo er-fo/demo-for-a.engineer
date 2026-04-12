@@ -12,7 +12,8 @@ Turn early building intent into inspectable geometry plus explicit engineering o
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] **Phase 1 validated (2026-04-12):** Product contract and deterministic core established for one locked scenario (`CNTR-01`, `CNTR-02`, `CNTR-03`, `METR-01`, `METR-02`, `METR-03`, `METR-04`).
+- [x] Deterministic metric engine and traceability metadata now exist as executable, tested artifacts under `src/core/` and `tests/deterministic/`.
 
 ### Active
 
@@ -82,4 +83,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-12 after initialization and AI testing scope update*
+*Last updated: 2026-04-12 after Phase 1 execution and verification completion*
