@@ -7,8 +7,8 @@
 
 ### MVP Contract
 
-- [ ] **CNTR-01**: Team has one explicitly chosen demo scenario with fixed scope and documented exclusions
-- [ ] **CNTR-02**: Canonical input schema defines field names, units, defaults, and validation rules for the chosen scenario
+- [x] **CNTR-01**: Team has one explicitly chosen demo scenario with fixed scope and documented exclusions
+- [x] **CNTR-02**: Canonical input schema defines field names, units, defaults, and validation rules for the chosen scenario
 - [ ] **CNTR-03**: Each reported metric has documented formula traceability, assumptions, and caveat language
 
 ### Input
@@ -69,8 +69,8 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CNTR-01 | Phase 1 | Pending |
-| CNTR-02 | Phase 1 | Pending |
+| CNTR-01 | Phase 1 | Complete |
+| CNTR-02 | Phase 1 | Complete |
 | CNTR-03 | Phase 1 | Pending |
 | INPT-01 | Phase 1 | Pending |
 | INPT-02 | Phase 2 | Pending |
