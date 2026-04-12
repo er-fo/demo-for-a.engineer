@@ -168,12 +168,12 @@ if (!result.success) return { errors: result.error.issues };
 | A2 | Pure massing function shape should return mesh/params exactly as proposed. | Architecture Patterns | Rework if rendering architecture differs. |
 | A3 | Direct three.js is preferable to react-three-fiber for this phase’s complexity. | Alternatives Considered | Could slow UI integration if team expects R3F. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Should footprint input remain area-only (`m2`) or expand to width/depth now?**
-   - What we know: Canonical schema is area-based today. [VERIFIED: codebase grep]
-   - What's unclear: Phase 2 manual UX copy in requirements mentions “footprint” but not exact parameterization.
-   - Recommendation: Keep canonical area input in Phase 2; defer width/depth translation unless requirements are revised.
+1. **Should footprint input remain area-only (`m2`) or expand to width/depth now? — RESOLVED**
+   - Resolution: Keep footprint input **area-only (`m2`)** in Phase 2 and treat width/depth parameterization as explicitly deferred.
+   - Why: Canonical schema is area-based today, and CONTEXT deferred list explicitly excludes geometry parameterization details from this phase scope.
+   - Implementation impact: `generateMassing` must deterministically derive footprint side lengths from area-only input and document that assumption in code/tests (MASS-01).
 
 ## Environment Availability
 
