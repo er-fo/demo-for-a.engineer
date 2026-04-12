@@ -62,28 +62,28 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INPT-01 | TBD | Pending |
-| INPT-02 | TBD | Pending |
-| INPT-03 | TBD | Pending |
-| INPT-04 | TBD | Pending |
-| MASS-01 | TBD | Pending |
-| MASS-02 | TBD | Pending |
-| METR-01 | TBD | Pending |
-| METR-02 | TBD | Pending |
-| METR-03 | TBD | Pending |
-| METR-04 | TBD | Pending |
-| TRAC-01 | TBD | Pending |
-| RPRT-01 | TBD | Pending |
-| RPRT-02 | TBD | Pending |
-| AIE2-01 | TBD | Pending |
-| AIE2-02 | TBD | Pending |
-| AIE2-03 | TBD | Pending |
+| INPT-01 | Phase 1 | Pending |
+| INPT-02 | Phase 1 | Pending |
+| INPT-03 | Phase 4 | Pending |
+| INPT-04 | Phase 4 | Pending |
+| MASS-01 | Phase 2 | Pending |
+| MASS-02 | Phase 3 | Pending |
+| METR-01 | Phase 2 | Pending |
+| METR-02 | Phase 2 | Pending |
+| METR-03 | Phase 2 | Pending |
+| METR-04 | Phase 2 | Pending |
+| TRAC-01 | Phase 3 | Pending |
+| RPRT-01 | Phase 3 | Pending |
+| RPRT-02 | Phase 3 | Pending |
+| AIE2-01 | Phase 5 | Pending |
+| AIE2-02 | Phase 5 | Pending |
+| AIE2-03 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 16 total
-- Mapped to phases: 0
-- Unmapped: 16
+- Mapped to phases: 16
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-12*  
-*Last updated: 2026-04-12 after initial definition*
+*Last updated: 2026-04-12 after roadmap phase mapping*
