@@ -20,7 +20,7 @@
 
 ### Massing
 
-- [ ] **MASS-01**: System can generate a simple 3D building mass directly from structured inputs
+- [x] **MASS-01**: System can generate a simple 3D building mass directly from structured inputs
 - [ ] **MASS-02**: User can view generated massing in a browser-based 3D scene
 - [ ] **MASS-03**: Viewer implementation can use That Open browser components where they improve navigation, interaction, or BIM-style scene handling without becoming the source of engineering calculations
 
@@ -76,7 +76,7 @@
 | INPT-02 | Phase 2 | Complete |
 | INPT-03 | Phase 4 | Pending |
 | INPT-04 | Phase 4 | Pending |
-| MASS-01 | Phase 2 | Pending |
+| MASS-01 | Phase 2 | Complete |
 | MASS-02 | Phase 3 | Pending |
 | MASS-03 | Phase 3 | Pending |
 | METR-01 | Phase 1 | Complete |
