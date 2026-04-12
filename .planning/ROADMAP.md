@@ -6,7 +6,7 @@ Deliver a production-ready first release where users can provide tightly scoped 
 
 ## Phases
 
-- [ ] **Phase 1: Product Contract & Deterministic Core** - Lock the exact release scenario, canonical schema, assumptions, and formulas.
+- [x] **Phase 1: Product Contract & Deterministic Core** - Lock the exact release scenario, canonical schema, assumptions, and formulas. (completed 2026-04-12)
 - [ ] **Phase 2: Structured Input & Massing Generation** - Users can start from a sample or manual fields and produce deterministic massing.
 - [ ] **Phase 3: 3D Review & Engineering Summary UX** - Users can inspect geometry, traceability, and export a concise report artifact.
 - [ ] **Phase 4: Optional AI Brief Parsing** - Users can parse briefs with AI, review/edit results, and safely fall back to manual input.
@@ -70,7 +70,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Product Contract & Deterministic Core | 0/TBD | Not started | - |
+| 1. Product Contract & Deterministic Core | 2/2 | Complete    | 2026-04-12 |
 | 2. Structured Input & Massing Generation | 0/TBD | Not started | - |
 | 3. 3D Review & Engineering Summary UX | 0/TBD | Not started | - |
 | 4. AI Brief Parsing & Real E2E Validation | 0/TBD | Not started | - |
