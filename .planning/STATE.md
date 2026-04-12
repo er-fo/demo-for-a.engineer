@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-04-12T18:22:16.447Z"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-04-12T18:26:26.226Z"
 last_activity: 2026-04-12
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 5
-  completed_plans: 3
-  percent: 60
+  completed_plans: 4
+  percent: 80
 ---
 
 # Project State
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-04-12)
 ## Current Position
 
 Phase: 02 (structured-input-massing-generation) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-04-12
 
@@ -56,6 +56,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01-product-contract-deterministic-core P01 | 2min | 3 tasks | 9 files |
 | Phase 01-product-contract-deterministic-core P02 | 3min | 3 tasks | 7 files |
 | Phase 02 P01 | 2min | 2 tasks | 9 files |
+| Phase 02 P02 | 3min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,8 @@ Recent decisions affecting current work:
 - [Phase 01-product-contract-deterministic-core]: Return formula traceability alongside metrics so downstream summaries can expose assumptions and caveats.
 - [Phase 02]: Use Vite runtime with minimal root mount so deterministic core tests remain unchanged.
 - [Phase 02]: Keep one typed contract surface (draft/validation/active snapshot) for downstream Phase 2 plans.
+- [Phase 02]: Keep mode switching as pure state transitions so draft values persist unless explicit reset is confirmed.
+- [Phase 02]: Treat canonicalInputSchema.safeParse as the single generate gate to avoid schema drift.
 
 ### Pending Todos
 
@@ -84,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-12T18:22:16.444Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-04-12T18:26:26.224Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
