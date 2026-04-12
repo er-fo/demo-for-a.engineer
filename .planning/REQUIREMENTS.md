@@ -5,17 +5,24 @@
 
 ## v1 Requirements
 
+### MVP Contract
+
+- [ ] **CNTR-01**: Team has one explicitly chosen demo scenario with fixed scope and documented exclusions
+- [ ] **CNTR-02**: Canonical input schema defines field names, units, defaults, and validation rules for the chosen scenario
+- [ ] **CNTR-03**: Each reported metric has documented formula traceability, assumptions, and caveat language
+
 ### Input
 
 - [ ] **INPT-01**: User can select a predefined sample project scenario to start the demo flow
 - [ ] **INPT-02**: User can enter structured building parameters (project type, footprint, floors, floor-to-floor height, facade/material assumptions)
-- [ ] **INPT-03**: User can submit a short natural-language brief that is parsed into structured fields using Claude Sonnet 4.6
+- [ ] **INPT-03**: User can submit a short natural-language brief that is parsed into structured fields through Claude Sonnet 4.6
 - [ ] **INPT-04**: User can review and edit AI-parsed fields before model generation
 
 ### Massing
 
 - [ ] **MASS-01**: System can generate a simple 3D building mass directly from structured inputs
 - [ ] **MASS-02**: User can view generated massing in a browser-based 3D scene
+- [ ] **MASS-03**: Viewer implementation can use That Open browser components where they improve navigation, interaction, or BIM-style scene handling without becoming the source of engineering calculations
 
 ### Engineering Metrics
 
@@ -32,9 +39,9 @@
 
 ### AI Quality & E2E
 
-- [ ] **AIE2-01**: Project includes real end-to-end AI parsing tests using Anthropic API credentials from local environment
+- [ ] **AIE2-01**: Project includes real end-to-end AI parsing tests using local Anthropic credentials and Claude Sonnet 4.6
 - [ ] **AIE2-02**: Project includes prompt-tuning fixtures with expected structured-output targets for brief parsing quality checks
-- [ ] **AIE2-03**: If AI parsing fails validation or availability, user can continue through manual structured input path
+- [ ] **AIE2-03**: If AI parsing is unavailable or invalid, user can continue through the manual structured input path
 
 ## v2 Requirements
 
@@ -62,28 +69,32 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| CNTR-01 | Phase 1 | Pending |
+| CNTR-02 | Phase 1 | Pending |
+| CNTR-03 | Phase 1 | Pending |
 | INPT-01 | Phase 1 | Pending |
-| INPT-02 | Phase 1 | Pending |
+| INPT-02 | Phase 2 | Pending |
 | INPT-03 | Phase 4 | Pending |
 | INPT-04 | Phase 4 | Pending |
 | MASS-01 | Phase 2 | Pending |
 | MASS-02 | Phase 3 | Pending |
-| METR-01 | Phase 2 | Pending |
-| METR-02 | Phase 2 | Pending |
-| METR-03 | Phase 2 | Pending |
-| METR-04 | Phase 2 | Pending |
+| MASS-03 | Phase 3 | Pending |
+| METR-01 | Phase 1 | Pending |
+| METR-02 | Phase 1 | Pending |
+| METR-03 | Phase 1 | Pending |
+| METR-04 | Phase 1 | Pending |
 | TRAC-01 | Phase 3 | Pending |
 | RPRT-01 | Phase 3 | Pending |
 | RPRT-02 | Phase 3 | Pending |
-| AIE2-01 | Phase 5 | Pending |
-| AIE2-02 | Phase 5 | Pending |
+| AIE2-01 | Phase 4 | Pending |
+| AIE2-02 | Phase 4 | Pending |
 | AIE2-03 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 16 total
-- Mapped to phases: 16
+- v1 requirements: 19 total
+- Mapped to phases: 19
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-12*  
-*Last updated: 2026-04-12 after roadmap phase mapping*
+*Last updated: 2026-04-12 after roadmap tightening and Claude Sonnet 4.6 E2E scope confirmation*

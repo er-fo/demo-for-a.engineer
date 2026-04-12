@@ -9,7 +9,7 @@
 
 This product is a narrowly scoped, browser-first AEC prototype that converts early project intent into simple building massing plus a transparent engineering summary. The research converges on a deterministic core (schema, units, formulas, assumptions) with optional AI only for brief parsing. Experts build this kind of tool by keeping computation auditable, geometry simple, and UX centered on trust (input -> model -> metric -> formula provenance).
 
-Recommended approach: implement a strict canonical schema first, then deterministic quantity logic and traceability, then 3D visualization, then reporting UX, and only then optional Claude Sonnet 4.6 parsing through a thin backend. This preserves reliability and keeps AI additive rather than foundational.
+Recommended approach: implement a strict canonical schema first, then deterministic quantity logic and traceability, then 3D visualization, then reporting UX, and only then Claude Sonnet 4.6 brief parsing through a thin backend plus real E2E validation. This preserves reliability and keeps AI additive rather than foundational while still making the AI layer a credible demo asset.
 
 Key risks are strategic drift (chatbot/CAD toy perception), opaque outputs, and brittle AI parsing contaminating downstream metrics. Mitigate with a hard MVP contract, mandatory per-metric traceability, schema/range/unit validation with fail-closed parsing, and offline/manual fallback paths.
 
@@ -17,16 +17,33 @@ Key risks are strategic drift (chatbot/CAD toy perception), opaque outputs, and 
 
 ### Recommended Stack
 
-The stack is optimized for speed, transparency, and browser delivery: TypeScript + React/Vite + three.js/That Open for UI and visualization; Node backend only for secure LLM proxying; Zod for schema rigor; Zustand for lightweight state; Vitest/Playwright for deterministic and E2E validation.
+The stack is optimized for speed, transparency, and browser delivery: TypeScript + React/Vite + three.js with selective That Open usage for UI and visualization; Node backend only for secure LLM proxying; Zod for schema rigor; Zustand for lightweight state; Vitest/Playwright for deterministic and E2E validation.
 
 **Core technologies:**
 - **TypeScript 5.x**: shared typed domain contracts across parser, geometry, and metrics.
 - **React 19 + Vite 8**: fast browser iteration for prototype delivery.
-- **three.js 0.183 + That Open Components 3.4**: AEC-aligned browser 3D foundation.
+- **three.js + That Open Components / Components Front**: AEC-aligned browser 3D foundation for viewer-level BIM tooling.
 - **Node.js 20+**: thin server boundary to protect Anthropic keys.
-- **@anthropic-ai/sdk 0.88+ (Claude Sonnet 4.6)**: optional brief parsing only.
+- **@anthropic-ai/sdk with Claude Sonnet 4.6 via thin backend adapter**: brief parsing and real E2E validation.
 - **Zod 4.x**: strict schema/range/unit validation.
 - **Vitest + Playwright**: deterministic formula correctness + AI parsing E2E checks.
+
+### Where To Use That Open
+
+Official That Open sources describe:
+
+- **Open BIM Components** as a collection of BIM tools based on Three.js for browser-based 3D BIM applications, including features such as postproduction, dimensions, floorplan navigation, and DXF export.
+- `@thatopen/components` as core functionality compatible with browser and Node.js environments.
+- `@thatopen/components-front` as browser-only frontend functionality.
+- **web-ifc** as a JavaScript library to read and write IFC files at native speeds.
+
+That leads to a clear implementation boundary:
+
+- **Use That Open in the viewer layer** for scene setup, camera/navigation helpers, interaction tooling, measurements, and BIM-style browser affordances.
+- **Use web-ifc only where IFC handling becomes necessary**, such as optional future IFC import or inspection paths.
+- **Do not use That Open as the source of engineering truth**. Canonical schema, assumptions, units, formulas, and quantity outputs must remain in our own deterministic domain layer.
+
+This split preserves the AEC signal without letting viewer tooling dictate engineering logic.
 
 ### Expected Features
 
@@ -38,7 +55,7 @@ The stack is optimized for speed, transparency, and browser delivery: TypeScript
 - Concise engineering summary panel.
 
 **Should have (competitive):**
-- Optional NL brief parsing with Claude Sonnet 4.6.
+- Optional NL brief parsing through a Claude Sonnet 4.6 backend adapter.
 - Geometry-to-metric highlighting for inspectability.
 - Rough material/embodied-carbon proxy.
 - Prompt-tuning plus real E2E AI fixtures.
@@ -50,7 +67,7 @@ The stack is optimized for speed, transparency, and browser delivery: TypeScript
 
 ### Architecture Approach
 
-Use a modular architecture with a shared domain core and thin adapters: Input UI and optional parser adapter feed one canonical schema; schema drives both massing and quantity engines; viewer and report panels consume deterministic outputs with provenance. Architectural guardrails: never derive engineering quantities from viewer mesh state, keep AI replaceable/optional, and require units/formulas/assumptions for every metric.
+Use a modular architecture with a shared domain core and thin adapters: Input UI and optional parser adapter feed one canonical schema; schema drives both massing and quantity engines; viewer and report panels consume deterministic outputs with provenance. Architectural guardrails: never derive engineering quantities from viewer mesh state, keep AI replaceable/optional, require units/formulas/assumptions for every metric, and treat That Open as a viewer/integration layer rather than a quantity engine.
 
 **Major components:**
 1. **Input + schema layer** — canonical validated fields and unit handling.
@@ -65,6 +82,7 @@ Use a modular architecture with a shared domain core and thin adapters: Input UI
 3. **Opaque metrics** — ship mandatory traceability contract (`inputs + defaults + formula + units + caveats`).
 4. **AI parsing brittleness** — schema-constrained outputs, sanity checks, abstain/fallback, manual input first-class.
 5. **Unit/CRS and performance failures** — canonical unit normalization, golden fixtures, explicit FPS/load budgets early.
+6. **Viewer/domain coupling** — never let That Open scene state become the source for engineering quantities.
 
 ## Implications for Roadmap
 
@@ -79,7 +97,7 @@ Based on research, suggested phase structure:
 ### Phase 2: Massing + Viewer Integration
 **Rationale:** Geometry should consume stable canonical inputs and verified computation logic.  
 **Delivers:** Simple massing generator, browser 3D viewer integration, geometry fixtures, perf baseline tests.  
-**Uses:** React/Vite + three.js/That Open stack choices.  
+**Uses:** React/Vite + three.js with selective That Open integration in the viewer layer.  
 **Implements:** Massing engine + viewer adapter boundaries.  
 **Avoids:** Unit/CRS mismatch and 3D performance collapse.
 
@@ -89,9 +107,9 @@ Based on research, suggested phase structure:
 **Addresses:** Core v1 demo narrative and trust UX.  
 **Avoids:** “Magic number” UX and misuse risk.
 
-### Phase 4: Optional AI Parsing + Reliability Hardening
+### Phase 4: AI Parsing + Reliability Hardening
 **Rationale:** AI is additive and should not destabilize v1 deterministic flow.  
-**Delivers:** Thin backend Claude parser endpoint, validation/fail-closed path, E2E fixtures, retry/backoff/fallback, offline demo mode, secret hygiene checks.  
+**Delivers:** Thin backend Claude Sonnet 4.6 parser endpoint, validation/fail-closed path, real E2E fixtures, retry/backoff/fallback, offline demo mode, secret hygiene checks.  
 **Addresses:** Differentiator features without making AI mandatory.  
 **Avoids:** Parsing brittleness, API reliability/cost issues, key exposure.
 
@@ -105,7 +123,7 @@ Based on research, suggested phase structure:
 
 Phases likely needing deeper research during planning:
 - **Phase 2:** If IFC-adjacent import is included, confirm unit/CRS handling and That Open coverage limits.
-- **Phase 4:** AI parsing reliability/cost controls and prompt-eval methodology need explicit thresholds.
+- **Phase 4:** Claude Sonnet 4.6 parsing reliability/cost controls and parser-eval methodology need explicit thresholds.
 
 Phases with standard patterns (skip research-phase):
 - **Phase 1:** Schema-driven deterministic compute core is well-understood and well-bounded.
@@ -125,9 +143,10 @@ Phases with standard patterns (skip research-phase):
 ### Gaps to Address
 
 - **Embodied-carbon proxy method:** choose a simple, defensible baseline dataset and caveat language.
-- **AI quality gates:** define exact acceptance thresholds (field-level accuracy, stability across retries, abstain rules).
+- **AI quality gates:** define exact acceptance thresholds for Claude Sonnet 4.6 parsing (field-level accuracy, stability across retries, abstain rules).
 - **Performance budgets:** set target hardware and hard pass/fail thresholds before viewer scope expands.
 - **IFC depth decision:** explicitly decide whether v1 includes import or stays generated-massing only.
+- **That Open depth decision:** explicitly decide whether first release uses only viewer/navigation features or also includes optional IFC inspection helpers.
 
 ## Sources
 
