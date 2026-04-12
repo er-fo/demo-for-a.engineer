@@ -72,7 +72,7 @@
 | CNTR-01 | Phase 1 | Complete |
 | CNTR-02 | Phase 1 | Complete |
 | CNTR-03 | Phase 1 | Complete |
-| INPT-01 | Phase 1 | Pending |
+| INPT-01 | Phase 2 | Pending |
 | INPT-02 | Phase 2 | Pending |
 | INPT-03 | Phase 4 | Pending |
 | INPT-04 | Phase 4 | Pending |
