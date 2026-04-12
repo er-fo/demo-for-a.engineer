@@ -22,7 +22,10 @@ Deliver a production-ready first release where users can provide tightly scoped 
   2. Canonical input schema is defined with field names, units, defaults, and validation rules.
   3. Each reported metric has an explicit formula, units, assumptions, and caveat language.
   4. Deterministic metric fixtures exist and re-running the same inputs yields the same outputs.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — Bootstrap deterministic validation workspace and lock Phase 1 scenario/schema contract.
+- [ ] 01-02-PLAN.md — Implement deterministic metric formulas with full traceability metadata and fixtures.
 
 ### Phase 2: Structured Input & Massing Generation
 **Goal**: Users can initialize the chosen scenario through samples or manual fields and produce deterministic massing from canonical inputs.
