@@ -4,11 +4,11 @@ import {
   createEngineeringReportPayload,
   type EngineeringReportPayload
 } from "./exportEngineeringReport";
-import { renderEngineeringReportText } from "./pdfTemplate";
+import { renderEngineeringReportPdf } from "./pdfTemplate";
 
 export interface ExportDocument {
   payload: EngineeringReportPayload;
-  fileContent: string;
+  fileContent: Uint8Array;
 }
 
 export const APP_VERSION = "0.1.0";
@@ -41,6 +41,6 @@ export const buildExportDocument = (params: {
 
   return {
     payload,
-    fileContent: renderEngineeringReportText(payload)
+    fileContent: renderEngineeringReportPdf(payload)
   };
 };
