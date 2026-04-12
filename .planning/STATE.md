@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 2 UI-SPEC approved
-last_updated: "2026-04-12T18:07:26.834Z"
-last_activity: 2026-04-12 -- Phase 2 planning complete
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-04-12T18:22:16.447Z"
+last_activity: 2026-04-12
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 5
-  completed_plans: 2
-  percent: 40
+  completed_plans: 3
+  percent: 60
 ---
 
 # Project State
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-12)
 
 **Core value:** Turn early building intent into inspectable geometry plus explicit engineering outputs with clear assumptions and formulas.
-**Current focus:** Phase 01 — product-contract-deterministic-core
+**Current focus:** Phase 02 — structured-input-massing-generation
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
+Phase: 02 (structured-input-massing-generation) — EXECUTING
+Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-04-12 -- Phase 2 planning complete
+Last activity: 2026-04-12
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -55,6 +55,7 @@ Progress: [░░░░░░░░░░] 0%
 *Updated after each plan completion*
 | Phase 01-product-contract-deterministic-core P01 | 2min | 3 tasks | 9 files |
 | Phase 01-product-contract-deterministic-core P02 | 3min | 3 tasks | 7 files |
+| Phase 02 P01 | 2min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -68,6 +69,8 @@ Recent decisions affecting current work:
 - [Phase 01-product-contract-deterministic-core]: Mirrored scenario contract in typed constants plus deterministic tests to prevent drift.
 - [Phase 01-product-contract-deterministic-core]: Use square-footprint perimeter approximation for deterministic envelope estimates from area-only canonical inputs.
 - [Phase 01-product-contract-deterministic-core]: Return formula traceability alongside metrics so downstream summaries can expose assumptions and caveats.
+- [Phase 02]: Use Vite runtime with minimal root mount so deterministic core tests remain unchanged.
+- [Phase 02]: Keep one typed contract surface (draft/validation/active snapshot) for downstream Phase 2 plans.
 
 ### Pending Todos
 
@@ -81,6 +84,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-12T17:57:51.285Z
-Stopped at: Phase 2 UI-SPEC approved
-Resume file: .planning/phases/02-structured-input-massing-generation/02-UI-SPEC.md
+Last session: 2026-04-12T18:22:16.444Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: None

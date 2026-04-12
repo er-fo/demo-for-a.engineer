@@ -13,8 +13,8 @@
 
 ### Input
 
-- [ ] **INPT-01**: User can select a predefined sample project scenario to start the demo flow
-- [ ] **INPT-02**: User can enter structured building parameters (project type, footprint, floors, floor-to-floor height, facade/material assumptions)
+- [x] **INPT-01**: User can select a predefined sample project scenario to start the demo flow
+- [x] **INPT-02**: User can enter structured building parameters (project type, footprint, floors, floor-to-floor height, facade/material assumptions)
 - [ ] **INPT-03**: User can submit a short natural-language brief that is parsed into structured fields through Claude Sonnet 4.6
 - [ ] **INPT-04**: User can review and edit AI-parsed fields before model generation
 
@@ -72,8 +72,8 @@
 | CNTR-01 | Phase 1 | Complete |
 | CNTR-02 | Phase 1 | Complete |
 | CNTR-03 | Phase 1 | Complete |
-| INPT-01 | Phase 2 | Pending |
-| INPT-02 | Phase 2 | Pending |
+| INPT-01 | Phase 2 | Complete |
+| INPT-02 | Phase 2 | Complete |
 | INPT-03 | Phase 4 | Pending |
 | INPT-04 | Phase 4 | Pending |
 | MASS-01 | Phase 2 | Pending |
