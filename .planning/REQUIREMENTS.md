@@ -9,7 +9,7 @@
 
 - [x] **CNTR-01**: Team has one explicitly chosen demo scenario with fixed scope and documented exclusions
 - [x] **CNTR-02**: Canonical input schema defines field names, units, defaults, and validation rules for the chosen scenario
-- [ ] **CNTR-03**: Each reported metric has documented formula traceability, assumptions, and caveat language
+- [x] **CNTR-03**: Each reported metric has documented formula traceability, assumptions, and caveat language
 
 ### Input
 
@@ -26,10 +26,10 @@
 
 ### Engineering Metrics
 
-- [ ] **METR-01**: System can compute gross floor area from generated massing inputs
-- [ ] **METR-02**: System can compute gross volume from generated massing inputs
-- [ ] **METR-03**: System can compute facade/envelope estimate from generated massing inputs
-- [ ] **METR-04**: System can compute a rough material or embodied-carbon proxy estimate with explicit caveats
+- [x] **METR-01**: System can compute gross floor area from generated massing inputs
+- [x] **METR-02**: System can compute gross volume from generated massing inputs
+- [x] **METR-03**: System can compute facade/envelope estimate from generated massing inputs
+- [x] **METR-04**: System can compute a rough material or embodied-carbon proxy estimate with explicit caveats
 
 ### Transparency & Reporting
 
@@ -71,7 +71,7 @@
 |-------------|-------|--------|
 | CNTR-01 | Phase 1 | Complete |
 | CNTR-02 | Phase 1 | Complete |
-| CNTR-03 | Phase 1 | Pending |
+| CNTR-03 | Phase 1 | Complete |
 | INPT-01 | Phase 1 | Pending |
 | INPT-02 | Phase 2 | Pending |
 | INPT-03 | Phase 4 | Pending |
@@ -79,10 +79,10 @@
 | MASS-01 | Phase 2 | Pending |
 | MASS-02 | Phase 3 | Pending |
 | MASS-03 | Phase 3 | Pending |
-| METR-01 | Phase 1 | Pending |
-| METR-02 | Phase 1 | Pending |
-| METR-03 | Phase 1 | Pending |
-| METR-04 | Phase 1 | Pending |
+| METR-01 | Phase 1 | Complete |
+| METR-02 | Phase 1 | Complete |
+| METR-03 | Phase 1 | Complete |
+| METR-04 | Phase 1 | Complete |
 | TRAC-01 | Phase 3 | Pending |
 | RPRT-01 | Phase 3 | Pending |
 | RPRT-02 | Phase 3 | Pending |

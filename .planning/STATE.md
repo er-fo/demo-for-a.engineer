@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 01-product-contract-deterministic-core-01-PLAN.md
-last_updated: "2026-04-12T17:27:53.835Z"
+status: verifying
+stopped_at: Completed 01-product-contract-deterministic-core-02-PLAN.md
+last_updated: "2026-04-12T17:31:59.525Z"
 last_activity: 2026-04-12
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 2
-  completed_plans: 1
-  percent: 50
+  completed_plans: 2
+  percent: 100
 ---
 
 # Project State
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-04-12)
 
 Phase: 01 (product-contract-deterministic-core) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-04-12
 
 Progress: [░░░░░░░░░░] 0%
@@ -53,6 +53,7 @@ Progress: [░░░░░░░░░░] 0%
 
 *Updated after each plan completion*
 | Phase 01-product-contract-deterministic-core P01 | 2min | 3 tasks | 9 files |
+| Phase 01-product-contract-deterministic-core P02 | 3min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -64,6 +65,8 @@ Recent decisions affecting current work:
 - [Phase 1-4 roadmap] Prioritize product contract, deterministic massing/metrics, and transparent reporting before Claude Sonnet 4.6 parsing and real E2E validation.
 - [Phase 01-product-contract-deterministic-core]: Enforced strict Zod literal units and strict object parsing for canonical input boundary.
 - [Phase 01-product-contract-deterministic-core]: Mirrored scenario contract in typed constants plus deterministic tests to prevent drift.
+- [Phase 01-product-contract-deterministic-core]: Use square-footprint perimeter approximation for deterministic envelope estimates from area-only canonical inputs.
+- [Phase 01-product-contract-deterministic-core]: Return formula traceability alongside metrics so downstream summaries can expose assumptions and caveats.
 
 ### Pending Todos
 
@@ -77,6 +80,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-12T17:27:53.832Z
-Stopped at: Completed 01-product-contract-deterministic-core-01-PLAN.md
+Last session: 2026-04-12T17:31:59.523Z
+Stopped at: Completed 01-product-contract-deterministic-core-02-PLAN.md
 Resume file: None
