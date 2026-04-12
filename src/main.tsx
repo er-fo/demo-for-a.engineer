@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { App } from "./App";
 
 const container = document.getElementById("root");
 
@@ -7,7 +8,5 @@ if (!container) {
 }
 
 createRoot(container).render(
-  <main>
-    <h1>Phase 2 Structured Input Workspace</h1>
-  </main>
+  <App />
 );
