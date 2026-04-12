@@ -5,8 +5,15 @@ import { buildSummaryModel } from "../../src/phase3/summary/buildSummaryModel";
 import { captureCurrentView } from "../../src/phase3/viewer/captureCurrentView";
 import { APP_VERSION, buildExportDocument } from "../../src/phase3/report/buildExportDocument";
 
+const decodePdf = (bytes: Uint8Array): string => {
+  return new TextDecoder().decode(bytes);
+};
+
+const VALID_SNAPSHOT_DATA_URL =
+  "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAQEBUQEBAVFRUVFRUVFRUVFRUVFRUVFRUWFhUVFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMsNygtLisBCgoKDg0OGhAQGzIlICYtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAAEAAgMBIgACEQEDEQH/xAAXAAEBAQEAAAAAAAAAAAAAAAABAgAD/8QAFhEBAQEAAAAAAAAAAAAAAAAAAQAC/9oADAMBAAIQAxAAAAGhA//EABYQAQEBAAAAAAAAAAAAAAAAAAABEf/aAAgBAQABBQJX/8QAFhEBAQEAAAAAAAAAAAAAAAAAABEB/9oACAEDAQE/ATf/xAAVEQEBAAAAAAAAAAAAAAAAAAABEP/aAAgBAgEBPwEn/8QAGhABAQEAAgMAAAAAAAAAAAAAAQARITFBcf/aAAgBAQAGPwKx8yQh3//EABsQAQACAQUAAAAAAAAAAAAAAAEAESExQVFh/9oACAEBAAE/IdA4h0rSxmq7JIrnMoWf/9oADAMBAAIAAwAAABAf/wD/xAAXEQEAAwAAAAAAAAAAAAAAAAABABEh/9oACAEDAQE/EA7/xAAXEQADAQAAAAAAAAAAAAAAAAAAAREh/9oACAECAQE/EK0//8QAHBABAAICAwEAAAAAAAAAAAAAAREhMUFRYXGB/9oACAEBAAE/EEhW4SDo1S2qyWQ0V7xW+0pM4JwQwP/Z";
+
 describe("pdf assembly|file naming|footer metadata", () => {
-  it("builds deterministic file naming and includes version footer", () => {
+  it("builds deterministic file naming and includes version footer in PDF bytes", () => {
     const input = createMidRiseSampleInput();
     const deterministic = calculateDeterministicMetrics(input);
     const summary = buildSummaryModel(input, deterministic);
@@ -15,15 +22,18 @@ describe("pdf assembly|file naming|footer metadata", () => {
       input,
       summary,
       nowIsoUtc: "2026-04-12T19:45:00.000Z",
-      snapshotDataUrl: "data:image/png;base64,snapshot"
+      snapshotDataUrl: VALID_SNAPSHOT_DATA_URL
     });
+
+    const pdfText = decodePdf(document.fileContent);
 
     expect(document.payload.fileName).toBe("mid-rise-residential-20260412T194500Z.pdf");
     expect(document.payload.appVersion).toBe(APP_VERSION);
-    expect(document.fileContent).toContain(`footer=app-version:${APP_VERSION}`);
+    expect(pdfText.startsWith("%PDF-")).toBe(true);
+    expect(pdfText).toContain(`footer=app-version:${APP_VERSION}`);
   });
 
-  it("includes grouped metrics with compact traceability content", () => {
+  it("includes grouped metrics with compact traceability content in PDF", () => {
     const input = createMidRiseSampleInput();
     const deterministic = calculateDeterministicMetrics(input);
     const summary = buildSummaryModel(input, deterministic);
@@ -31,13 +41,32 @@ describe("pdf assembly|file naming|footer metadata", () => {
     const document = buildExportDocument({
       input,
       summary,
-      snapshotDataUrl: "data:image/png;base64,snapshot"
+      snapshotDataUrl: VALID_SNAPSHOT_DATA_URL
     });
 
+    const pdfText = decodePdf(document.fileContent);
+
     expect(document.payload.sections.length).toBeGreaterThan(0);
-    expect(document.fileContent).toContain("formula=");
-    expect(document.fileContent).toContain("inputs=");
-    expect(document.fileContent).toContain("caveat=");
+    expect(pdfText).toContain("formula=");
+    expect(pdfText).toContain("inputs=");
+    expect(pdfText).toContain("caveat=");
+  });
+
+  it("embeds exactly one snapshot block when snapshot data exists", () => {
+    const input = createMidRiseSampleInput();
+    const deterministic = calculateDeterministicMetrics(input);
+    const summary = buildSummaryModel(input, deterministic);
+
+    const document = buildExportDocument({
+      input,
+      summary,
+      snapshotDataUrl: VALID_SNAPSHOT_DATA_URL
+    });
+
+    const pdfText = decodePdf(document.fileContent);
+    const blocks = (pdfText.match(/SNAPSHOT_BLOCK_ID:1/g) ?? []).length;
+
+    expect(blocks).toBe(1);
   });
 });
 
@@ -66,7 +95,10 @@ describe("snapshot|export trigger", () => {
       })
     });
 
+    const pdfText = decodePdf(document.fileContent);
+
     expect(document.payload.snapshotDataUrl).toBeNull();
-    expect(document.fileContent).toContain("snapshot=missing");
+    expect(pdfText.startsWith("%PDF-")).toBe(true);
+    expect(pdfText.includes("SNAPSHOT_BLOCK_ID:1")).toBe(false);
   });
 });
