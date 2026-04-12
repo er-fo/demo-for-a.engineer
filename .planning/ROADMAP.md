@@ -7,7 +7,7 @@ Deliver a production-ready first release where users can provide tightly scoped 
 ## Phases
 
 - [x] **Phase 1: Product Contract & Deterministic Core** - Lock the exact release scenario, canonical schema, assumptions, and formulas. (completed 2026-04-12)
-- [ ] **Phase 2: Structured Input & Massing Generation** - Users can start from a sample or manual fields and produce deterministic massing.
+- [x] **Phase 2: Structured Input & Massing Generation** - Users can start from a sample or manual fields and produce deterministic massing. (completed 2026-04-12)
 - [ ] **Phase 3: 3D Review & Engineering Summary UX** - Users can inspect geometry, traceability, and export a concise report artifact.
 - [ ] **Phase 4: Optional AI Brief Parsing** - Users can parse briefs with AI, review/edit results, and safely fall back to manual input.
 
@@ -38,7 +38,7 @@ Plans:
   4. System generates a simple 3D building mass from the active structured input set.
 **Plans**: 3 plans
 Plans:
-- [ ] 02-01-PLAN.md — Bootstrap Phase 2 browser/runtime, interface contracts, and requirement test scaffolds.
+- [x] 02-01-PLAN.md — Bootstrap Phase 2 browser/runtime, interface contracts, and requirement test scaffolds. (completed 2026-04-12)
 - [ ] 02-02-PLAN.md — Implement sample/manual structured-input flow with canonical validation and explicit generate gate.
 - [ ] 02-03-PLAN.md — Implement deterministic massing generation and Three.js preview wiring from validated inputs.
 **UI hint**: yes
@@ -75,6 +75,6 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Product Contract & Deterministic Core | 2/2 | Complete    | 2026-04-12 |
-| 2. Structured Input & Massing Generation | 0/TBD | Not started | - |
+| 2. Structured Input & Massing Generation | 3/3 | Complete    | 2026-04-12 |
 | 3. 3D Review & Engineering Summary UX | 0/TBD | Not started | - |
 | 4. AI Brief Parsing & Real E2E Validation | 0/TBD | Not started | - |

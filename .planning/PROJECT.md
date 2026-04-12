@@ -14,12 +14,13 @@ Turn early building intent into inspectable geometry plus explicit engineering o
 
 - [x] **Phase 1 validated (2026-04-12):** Product contract and deterministic core established for one locked scenario (`CNTR-01`, `CNTR-02`, `CNTR-03`, `METR-01`, `METR-02`, `METR-03`, `METR-04`).
 - [x] Deterministic metric engine and traceability metadata now exist as executable, tested artifacts under `src/core/` and `tests/deterministic/`.
+- [x] **Phase 2 validated (2026-04-12):** Structured input + deterministic massing flow implemented (`INPT-01`, `INPT-02`, `MASS-01`) with browser UX and automated tests.
 
 ### Active
 
-- [ ] User can start from either a sample scenario or a short structured project brief
+- [x] User can start from either a sample scenario or a short structured project brief
 - [ ] System can parse a short natural-language project brief into structured fields through a Claude Sonnet 4.6-backed parsing step
-- [ ] System can generate a simple browser-rendered 3D building mass from structured inputs
+- [x] System can generate a simple browser-rendered 3D building mass from structured inputs
 - [ ] System can compute gross floor area, gross volume, and facade/envelope estimates from massing inputs
 - [ ] System can produce a rough material-quantity or embodied-carbon proxy estimate
 - [ ] User can inspect assumptions and formulas behind each computed output
@@ -83,4 +84,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-12 after Phase 1 execution and verification completion*
+*Last updated: 2026-04-12 after Phase 2 execution and verification completion*
