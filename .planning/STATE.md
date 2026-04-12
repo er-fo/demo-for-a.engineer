@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 3 execution completed
-last_updated: "2026-04-12T21:32:00.000Z"
+stopped_at: Phase 3 gap plan 04 executed
+last_updated: "2026-04-12T22:10:00.000Z"
 last_activity: 2026-04-12
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 9
+  completed_plans: 9
   percent: 75
 ---
 
@@ -26,8 +26,8 @@ See: .planning/PROJECT.md (updated 2026-04-12)
 ## Current Position
 
 Phase: 3
-Plan: 03-03-SUMMARY completed
-Status: Phase 3 executed — ready for verification
+Plan: 03-04-SUMMARY completed
+Status: Phase 3 gap closure executed — ready for re-verification
 Last activity: 2026-04-12
 
 Progress: [░░░░░░░░░░] 0%
@@ -81,6 +81,7 @@ Recent decisions affecting current work:
 - [Phase 03]: Keep deterministic metric formulas in `src/core/metrics` while deriving all summary/report surfaces from shared summary view-model adapters.
 - [Phase 03]: Enforce viewer-layer boundary checks so scene modules cannot import deterministic calculation modules.
 - [Phase 03]: Use deterministic scenario-id + UTC naming and app-version footer metadata for exported report artifacts.
+- [Phase 03]: Export artifacts must be real PDF bytes with one embedded top snapshot block, not text masquerading as PDF.
 
 ### Pending Todos
 
@@ -95,5 +96,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-12T18:46:18.253Z
-Stopped at: Phase 3 plan execution complete
+Stopped at: Phase 3 gap closure execution complete
 Resume file: .planning/phases/03-3d-review-engineering-summary-ux/03-01-PLAN.md
