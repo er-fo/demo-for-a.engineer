@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 4 UI-SPEC approved
-last_updated: "2026-04-13T19:46:31.936Z"
-last_activity: 2026-04-13 -- Phase 4 planning complete
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-04-13T19:52:55.286Z"
+last_activity: 2026-04-13
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 12
-  completed_plans: 9
-  percent: 75
+  completed_plans: 10
+  percent: 83
 ---
 
 # Project State
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-12)
 
 **Core value:** Turn early building intent into inspectable geometry plus explicit engineering outputs with clear assumptions and formulas.
-**Current focus:** Phase 04 — optional-ai-brief-parsing
+**Current focus:** Phase 04 — AI Brief Parsing & Real E2E Validation
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
+Phase: 04 (AI Brief Parsing & Real E2E Validation) — EXECUTING
+Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-04-13 -- Phase 4 planning complete
+Last activity: 2026-04-13
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -59,6 +59,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 02 P01 | 2min | 2 tasks | 9 files |
 | Phase 02 P02 | 3min | 3 tasks | 7 files |
 | Phase 02 P03 | 2min | 2 tasks | 7 files |
+| Phase 04 P01 | 3min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,8 @@ Recent decisions affecting current work:
 - [Phase 03]: Enforce viewer-layer boundary checks so scene modules cannot import deterministic calculation modules.
 - [Phase 03]: Use deterministic scenario-id + UTC naming and app-version footer metadata for exported report artifacts.
 - [Phase 03]: Export artifacts must be real PDF bytes with one embedded top snapshot block, not text masquerading as PDF.
+- [Phase 04]: Track parse lifecycle metadata directly in InputFlowState to keep transitions deterministic and testable.
+- [Phase 04]: Use top-level canonical-field whitelist merge with user source ownership to prevent unintended AI overwrite.
 
 ### Pending Todos
 
@@ -95,6 +98,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-13T19:34:01.175Z
-Stopped at: Phase 4 UI-SPEC approved
-Resume file: .planning/phases/04-ai-brief-parsing-real-e2e-validation/04-UI-SPEC.md
+Last session: 2026-04-13T19:52:55.281Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None
