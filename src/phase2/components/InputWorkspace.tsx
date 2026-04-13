@@ -62,9 +62,9 @@ export const InputWorkspace = ({ onGenerate, onParseBrief }: InputWorkspaceProps
   };
 
   const onReset = () => {
+    const confirmed = window.confirm(`Reset Inputs: ${RESET_CONFIRMATION_COPY}`);
     setState((current) => {
       const pending = requestReset(current);
-      const confirmed = window.confirm(`Reset Inputs: ${RESET_CONFIRMATION_COPY}`);
       return confirmReset(pending, confirmed);
     });
   };
