@@ -1,6 +1,6 @@
 import type { CanonicalInput } from "../../core/schema/canonicalInputSchema";
 
-export type InputMode = "sample" | "manual";
+export type InputMode = "sample" | "manual" | "ai-brief";
 
 export interface InputDraft extends CanonicalInput {}
 
