@@ -8,6 +8,7 @@ import type {
   ParseErrorDetail,
   ParseStatus
 } from "../../phase4/ai/types";
+import { mergeParsedDraft } from "../../phase4/ai/mergeParsedDraft";
 
 export interface InputFlowState {
   currentMode: InputMode;
@@ -78,33 +79,6 @@ interface FailAiBriefParsePayload {
   error: ParseErrorDetail;
 }
 
-const mergeParsedPatchIntoDraft = (
-  state: InputFlowState,
-  parsedPatch: Partial<InputDraft>,
-  overwriteUserEdits = false
-): Pick<InputFlowState, "draft" | "draftFieldSources"> => {
-  const nextDraft: InputDraft = { ...state.draft };
-  const nextSources: DraftFieldSources = { ...state.draftFieldSources };
-
-  for (const [key, value] of Object.entries(parsedPatch) as [
-    keyof InputDraft,
-    InputDraft[keyof InputDraft]
-  ][]) {
-    const isUserOwned = state.draftFieldSources[key] === "user";
-    if (!overwriteUserEdits && isUserOwned) {
-      continue;
-    }
-
-    nextDraft[key] = value;
-    nextSources[key] = "ai";
-  }
-
-  return {
-    draft: nextDraft,
-    draftFieldSources: nextSources
-  };
-};
-
 export const startAiBriefParse = (
   state: InputFlowState,
   payload: StartAiBriefParsePayload
@@ -120,11 +94,12 @@ export const completeAiBriefParse = (
   state: InputFlowState,
   payload: CompleteAiBriefParsePayload
 ): InputFlowState => {
-  const merged = mergeParsedPatchIntoDraft(
-    state,
-    payload.parsedPatch,
-    payload.overwriteUserEdits
-  );
+  const merged = mergeParsedDraft({
+    currentDraft: state.draft,
+    currentFieldSources: state.draftFieldSources,
+    parsedPatch: payload.parsedPatch,
+    overwriteUserEdits: payload.overwriteUserEdits
+  });
 
   return {
     ...state,
