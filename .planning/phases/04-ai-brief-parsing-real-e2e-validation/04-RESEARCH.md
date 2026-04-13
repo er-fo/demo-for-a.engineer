@@ -216,17 +216,15 @@ onGenerate({ input: validation.parsed, sourceMode: state.currentMode, updatedAtI
 | A2 | `claude-sonnet-4-6` string is accepted model id in API call for this account/region | Code Examples | High (live tests and runtime parse fail if model id differs) |
 | A3 | Field-level fixture assertions are sufficient without full response snapshot pinning | Common Pitfalls | Medium (quality regressions may be underdetected) |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Exact production parse endpoint placement (same Vite process vs separate thin Node service)?**
-   - What we know: project is currently browser-only runtime with no server module. [VERIFIED: src/main.tsx, App.tsx]
-   - What's unclear: desired runtime topology for local demo + tests.
-   - Recommendation: decide in planning Wave 0 and keep a single adapter interface regardless of transport. [ASSUMED]
+1. **RESOLVED — Exact production parse endpoint placement (same Vite process vs separate thin Node service)?**
+   - Resolution: Keep a single runtime composition boundary in `src/phase4/ai/parseBriefService.ts` that delegates to `anthropicParseClient`, and keep Anthropic key usage strictly outside browser UI modules. This preserves a thin Node-side adapter path without introducing a second architecture branch in this phase.
+   - Basis: Browser app remains current runtime, but Plan 04-03 adds explicit service-to-adapter wiring and verification for the UI parse path. [VERIFIED: 04-03-PLAN.md, src/main.tsx, App.tsx]
 
-2. **Exact pinned Claude Sonnet 4.6 identifier and params for fixtures**
-   - What we know: decisions require pinning model identifier + parsing params. [VERIFIED: 04-CONTEXT.md D-16]
-   - What's unclear: whether alias or dated model id should be used.
-   - Recommendation: validate once against live creds, then lock in test constants. [ASSUMED]
+2. **RESOLVED — Exact pinned Claude Sonnet 4.6 identifier and params for fixtures**
+   - Resolution: Pin model and parse parameters in `src/phase4/ai/modelConfig.ts` and use those constants in live tests and runtime adapter. Model identifier is locked to `claude-sonnet-4-6` per D-16.
+   - Basis: Locked user decision requires pinned model/params and the revised plan now enforces centralized constants plus wiring tests. [VERIFIED: 04-CONTEXT.md D-16, 04-03-PLAN.md]
 
 ## Environment Availability
 
