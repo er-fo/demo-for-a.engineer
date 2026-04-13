@@ -8,6 +8,20 @@ This is a browser-based pre-internship prototype that turns a small amount of ea
 
 Turn early building intent into inspectable geometry plus explicit engineering outputs with clear assumptions and formulas.
 
+## Current State
+
+- ✅ Milestone **v1.0** shipped on 2026-04-13.
+- Archived milestone records:
+  - `.planning/milestones/v1.0-ROADMAP.md`
+  - `.planning/milestones/v1.0-REQUIREMENTS.md`
+- Milestone summary: `.planning/MILESTONES.md`
+
+## Next Milestone Goals
+
+- Define the next requirement set and success criteria for post-v1 enhancements.
+- Prioritize model-aware UX and interoperability follow-up items (v2 requirement candidates).
+- Start planning with `/gsd-new-milestone`.
+
 ## Requirements
 
 ### Validated
@@ -87,4 +101,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-13 after Phase 4 completion*
+*Last updated: 2026-04-13 after v1.0 milestone completion*
