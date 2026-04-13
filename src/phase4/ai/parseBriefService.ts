@@ -63,9 +63,9 @@ export const createBackendParseClient = (
   options: CreateBackendParseClientOptions = {}
 ): ParseBrief => {
   const endpoint = options.endpoint ?? DEFAULT_PARSE_ENDPOINT;
-  const fetchImpl = options.fetchImpl ?? fetch;
 
   return async ({ briefText }) => {
+    const fetchImpl = options.fetchImpl ?? fetch;
     try {
       const response = await fetchImpl(endpoint, {
         method: "POST",
