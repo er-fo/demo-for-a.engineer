@@ -147,6 +147,12 @@ export const confirmReset = (
   return {
     ...state,
     draft: createMidRiseSampleInput(),
+    draftFieldSources: {},
+    aiBriefText: "",
+    parseStatus: "idle",
+    lastParseRequestedAtIso: null,
+    lastParseAtIso: null,
+    lastParseError: null,
     pendingResetConfirmation: false,
     hasExplicitReset: true
   };
