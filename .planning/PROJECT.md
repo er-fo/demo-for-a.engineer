@@ -16,17 +16,18 @@ Turn early building intent into inspectable geometry plus explicit engineering o
 - [x] Deterministic metric engine and traceability metadata now exist as executable, tested artifacts under `src/core/` and `tests/deterministic/`.
 - [x] **Phase 2 validated (2026-04-12):** Structured input + deterministic massing flow implemented (`INPT-01`, `INPT-02`, `MASS-01`) with browser UX and automated tests.
 - [x] **Phase 3 validated (2026-04-12):** 3D review, metric traceability panel, and report export flow implemented (`MASS-02`, `MASS-03`, `TRAC-01`, `RPRT-01`, `RPRT-02`).
+- [x] **Phase 4 validated (2026-04-13):** Optional AI brief parsing and quality validation layer implemented with non-blocking fallback (`INPT-03`, `INPT-04`, `AIE2-01`, `AIE2-02`, `AIE2-03`).
 
 ### Active
 
 - [x] User can start from either a sample scenario or a short structured project brief
-- [ ] System can parse a short natural-language project brief into structured fields through a Claude Sonnet 4.6-backed parsing step
+- [x] System can parse a short natural-language project brief into structured fields through a Claude Sonnet 4.6-backed parsing step
 - [x] System can generate a simple browser-rendered 3D building mass from structured inputs
 - [x] System can compute gross floor area, gross volume, and facade/envelope estimates from massing inputs
 - [x] System can produce a rough material-quantity or embodied-carbon proxy estimate
 - [x] User can inspect assumptions and formulas behind each computed output
 - [x] UI can present a concise engineering summary panel suitable for demo/reporting
-- [ ] Project includes real E2E AI test fixtures for prompt tuning and output quality checks on Claude Sonnet 4.6 brief parsing
+- [x] Project includes real E2E AI test fixtures for prompt tuning and output quality checks on Claude Sonnet 4.6 brief parsing
 
 ### Out of Scope
 
@@ -44,6 +45,7 @@ Turn early building intent into inspectable geometry plus explicit engineering o
 - Product opportunity is the missing bridge between early project intent, geometric context, and engineering outputs
 - Existing direction and references point toward browser-based AEC tooling (That Open, web-ifc), with deterministic and inspectable computation logic
 - Claude Sonnet 4.6 brief parsing is a meaningful proof layer and must never block the deterministic core flow
+- Phase 4 complete: AI Brief mode now parses via pinned Claude Sonnet 4.6 configuration with explicit fallback to manual flow.
 
 ## Constraints
 
@@ -85,4 +87,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-12 after Phase 3 checkpoint completion*
+*Last updated: 2026-04-13 after Phase 4 completion*
