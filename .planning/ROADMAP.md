@@ -57,7 +57,7 @@ Plans:
 Plans:
 - [x] 04-01-PLAN.md — Define AI Brief contracts, parse lifecycle state transitions, and merge/fallback core tests.
 - [x] 04-02-PLAN.md — Implement AI Brief workspace UX (blur parse, review/edit badges, fallback/retry) with canonical gate preserved.
-- [ ] 04-03-PLAN.md — Add Anthropic adapter plus opt-in real E2E and prompt-fixture quality suites.
+- [x] 04-03-PLAN.md — Add Anthropic adapter plus opt-in real E2E and prompt-fixture quality suites.
 **UI hint**: yes
 **Implementation note**: This is the main place to use That Open Components or Components Front for scene setup, navigation, selection, measurements, and BIM-style viewer affordances if they improve clarity.
 

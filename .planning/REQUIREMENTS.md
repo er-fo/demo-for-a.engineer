@@ -39,8 +39,8 @@
 
 ### AI Quality & E2E
 
-- [ ] **AIE2-01**: Project includes real end-to-end AI parsing tests using local Anthropic credentials and Claude Sonnet 4.6
-- [ ] **AIE2-02**: Project includes prompt-tuning fixtures with expected structured-output targets for brief parsing quality checks
+- [x] **AIE2-01**: Project includes real end-to-end AI parsing tests using local Anthropic credentials and Claude Sonnet 4.6
+- [x] **AIE2-02**: Project includes prompt-tuning fixtures with expected structured-output targets for brief parsing quality checks
 - [x] **AIE2-03**: If AI parsing is unavailable or invalid, user can continue through the manual structured input path
 
 ## v2 Requirements
@@ -86,8 +86,8 @@
 | TRAC-01 | Phase 3 | Complete |
 | RPRT-01 | Phase 3 | Complete |
 | RPRT-02 | Phase 3 | Complete |
-| AIE2-01 | Phase 4 | Pending |
-| AIE2-02 | Phase 4 | Pending |
+| AIE2-01 | Phase 4 | Complete |
+| AIE2-02 | Phase 4 | Complete |
 | AIE2-03 | Phase 4 | Complete |
 
 **Coverage:**
