@@ -8,9 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:deterministic": "vitest run tests/deterministic --reporter=dot",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:ai:e2e": "vitest run tests/phase4/realE2EParsing.test.ts --reporter=dot"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.88.0",
     "@base-ui/react": "^1.4.0",
     "@fontsource-variable/geist": "^5.2.8",
     "class-variance-authority": "^0.7.1",

@@ -1,5 +1,6 @@
 import type { InputDraft } from "../../phase2/contracts/inputFlow";
 import type { ParseErrorDetail } from "./types";
+import { createAnthropicParseClient } from "./anthropicParseClient";
 
 export interface ParseBriefRequest {
   briefText: string;
@@ -36,3 +37,7 @@ export const createParseBriefService = (
 ): ParseBriefService => ({
   parseBrief
 });
+
+export const runtimeParseBriefService = createParseBriefService(
+  createAnthropicParseClient()
+);

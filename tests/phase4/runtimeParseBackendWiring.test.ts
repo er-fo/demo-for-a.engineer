@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
-const anthropicParseMock = vi.fn().mockResolvedValue({
-  status: "success" as const,
-  parsedPatch: {}
-});
+const { anthropicParseMock } = vi.hoisted(() => ({
+  anthropicParseMock: vi.fn().mockResolvedValue({
+    status: "success" as const,
+    parsedPatch: {}
+  })
+}));
 
 vi.mock("../../src/phase4/ai/anthropicParseClient", () => ({
   createAnthropicParseClient: () => anthropicParseMock
