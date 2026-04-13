@@ -1,0 +1,50 @@
+[
+  {
+    "id": "clean-brief",
+    "brief": "Mid-rise residential concept. 12 floors, 2400 m2 footprint area, 3.2 m floor-to-floor height, high-performance facade, timber structure.",
+    "requiredFields": [
+      "scenario",
+      "floors",
+      "footprintArea",
+      "floorToFloorHeight",
+      "facadeAssumption",
+      "materialProxy"
+    ],
+    "expected": {
+      "scenario": "mid-rise residential",
+      "floors": 12,
+      "footprintArea": {
+        "value": 2400,
+        "unit": "m2"
+      },
+      "floorToFloorHeight": {
+        "value": 3.2,
+        "unit": "m"
+      },
+      "facadeAssumption": "high-performance",
+      "materialProxy": "timber"
+    }
+  },
+  {
+    "id": "partial-brief",
+    "brief": "10 floor residential block with 2000 m2 footprint and standard facade.",
+    "requiredFields": ["floors", "footprintArea", "facadeAssumption"],
+    "expected": {
+      "floors": 10,
+      "footprintArea": {
+        "value": 2000,
+        "unit": "m2"
+      },
+      "facadeAssumption": "standard"
+    }
+  },
+  {
+    "id": "ambiguous-brief",
+    "brief": "Maybe around 8 floors, probably concrete, not sure facade.",
+    "requiredFields": ["floors", "materialProxy"],
+    "expected": {
+      "floors": 8,
+      "materialProxy": "concrete"
+    }
+  }
+]
