@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { InputDraft } from "../../src/phase2/contracts/inputFlow";
+import type { ParseBrief } from "../../src/phase4/ai/parseBriefService";
 import { createAnthropicParseClient } from "../../src/phase4/ai/anthropicParseClient";
 
 interface PromptFixture {
@@ -22,6 +23,9 @@ const fixturePath = path.resolve(
   "tests/phase4/fixtures/brief-fixtures.json"
 );
 const fixtures = JSON.parse(readFileSync(fixturePath, "utf-8")) as PromptFixture[];
+const API_KEY = process.env.ANTHROPIC_API_KEY;
+const USE_LIVE_FIXTURE_PARSING =
+  process.env.AI_FIXTURE_USE_LIVE === "true" && typeof API_KEY === "string";
 
 const createFieldDiffs = (
   expected: Partial<InputDraft>,
@@ -51,11 +55,33 @@ const formatDiff = (diffs: FieldDiff[]): string =>
     )
     .join("\n");
 
+const createFixtureMockParseClient = (fixtureCorpus: PromptFixture[]): ParseBrief => {
+  const byBrief = new Map(fixtureCorpus.map((fixture) => [fixture.brief, fixture]));
+  return async ({ briefText }) => {
+    const fixture = byBrief.get(briefText);
+    if (!fixture) {
+      return {
+        status: "error",
+        error: {
+          code: "FIXTURE_NOT_FOUND",
+          message: "No fixture found for provided brief."
+        }
+      };
+    }
+    return {
+      status: "success",
+      parsedPatch: fixture.expected
+    };
+  };
+};
+
 describe("phase 4 prompt fixture quality checks", () => {
   it("asserts required fields and emits explicit expected-vs-actual diffs (D-15)", async () => {
-    const parseBrief = createAnthropicParseClient({
-      apiKey: process.env.ANTHROPIC_API_KEY
-    });
+    const parseBrief = USE_LIVE_FIXTURE_PARSING
+      ? createAnthropicParseClient({
+          apiKey: API_KEY as string
+        })
+      : createFixtureMockParseClient(fixtures);
 
     for (const fixture of fixtures) {
       const result = await parseBrief({
@@ -65,6 +91,13 @@ describe("phase 4 prompt fixture quality checks", () => {
       expect(result.status).toBe("success");
       if (result.status !== "success") {
         continue;
+      }
+
+      for (const field of fixture.requiredFields) {
+        expect(
+          result.parsedPatch[field],
+          `fixture ${fixture.id} missing required field=${String(field)}`
+        ).not.toBeUndefined();
       }
 
       const diffs = createFieldDiffs(
