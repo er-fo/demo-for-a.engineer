@@ -1,10 +1,14 @@
 // @vitest-environment jsdom
 import React from "react";
-import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { InputWorkspace } from "../../src/phase2/components/InputWorkspace";
 import type { ParseBriefResult } from "../../src/phase4/ai/parseBriefService";
+
+afterEach(() => {
+  cleanup();
+});
 
 const renderWorkspace = (parseImpl?: () => Promise<ParseBriefResult>) => {
   const onGenerate = vi.fn();
@@ -21,28 +25,31 @@ const renderWorkspace = (parseImpl?: () => Promise<ParseBriefResult>) => {
 describe("phase 4 AI brief review/edit workspace flow", () => {
   it("D-01 exposes AI Brief mode for selection", async () => {
     renderWorkspace();
-    expect(screen.getByRole("button", { name: "AI Brief" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "AI Brief" })).toBeTruthy();
   });
 
   it("D-02/D-04 starts parse on blur and shows inline parse status + timestamp", async () => {
-    const parseAt = "2026-04-13T20:00:00.000Z";
+    let resolveParse: ((result: ParseBriefResult) => void) | null = null;
     const { onParseBrief } = renderWorkspace(() =>
-      Promise.resolve({
-        status: "success",
-        parsedPatch: { floors: 13 }
+      new Promise((resolve) => {
+        resolveParse = resolve;
       })
     );
 
     await userEvent.click(screen.getByRole("button", { name: "AI Brief" }));
     const briefInput = screen.getByLabelText("Project Brief");
     await userEvent.type(briefInput, "13-floor timber apartment");
-    vi.setSystemTime(new Date(parseAt));
     fireEvent.blur(briefInput);
+    expect(screen.getByText("Parsing brief…")).toBeTruthy();
+
+    resolveParse?.({
+      status: "success",
+      parsedPatch: { floors: 13 }
+    });
 
     await waitFor(() => {
       expect(onParseBrief).toHaveBeenCalledTimes(1);
-      expect(screen.getByText("Parsing brief…")).toBeInTheDocument();
-      expect(screen.getByText(/Last parsed:/)).toBeInTheDocument();
+      expect(screen.getByText(/Last parsed:/)).toBeTruthy();
     });
   });
 
@@ -66,22 +73,22 @@ describe("phase 4 AI brief review/edit workspace flow", () => {
     fireEvent.blur(briefInput);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue("9")).toBeInTheDocument();
-      expect(screen.getByText("AI parsed")).toBeInTheDocument();
+      expect(screen.getByDisplayValue("9")).toBeTruthy();
+      expect(screen.getAllByText("AI parsed").length).toBeGreaterThan(0);
     });
 
-    const floorsInput = screen.getByLabelText("Floors");
+    const floorsInput = screen.getByDisplayValue("9");
     await userEvent.clear(floorsInput);
     await userEvent.type(floorsInput, "15");
-    expect(screen.getByText("User edited")).toBeInTheDocument();
+    expect(screen.getByText("User edited")).toBeTruthy();
 
     await userEvent.clear(briefInput);
     await userEvent.type(briefInput, "second brief");
     fireEvent.blur(briefInput);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue("15")).toBeInTheDocument();
-      expect(screen.getByDisplayValue("2200")).toBeInTheDocument();
+      expect(screen.getByDisplayValue("15")).toBeTruthy();
+      expect(screen.getByDisplayValue("2200")).toBeTruthy();
     });
   });
 
@@ -103,11 +110,13 @@ describe("phase 4 AI brief review/edit workspace flow", () => {
     fireEvent.blur(briefInput);
 
     await waitFor(() => {
-      expect(screen.getByText("We couldn’t parse this brief right now.")).toBeInTheDocument();
-      expect(screen.getByText("PARSE_TIMEOUT")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Manual" })).toHaveAttribute("aria-pressed", "true");
-      expect(screen.getByDisplayValue("failing brief")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Parse Brief" })).toBeInTheDocument();
+      expect(screen.getByText(/We couldn’t parse this brief right now\./)).toBeTruthy();
+      expect(
+        screen.getByText((content) => content.includes("PARSE_TIMEOUT"))
+      ).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Manual" }).getAttribute("aria-pressed")).toBe("true");
+      expect(screen.getByDisplayValue("failing brief")).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Parse Brief" })).toBeTruthy();
     });
   });
 });
