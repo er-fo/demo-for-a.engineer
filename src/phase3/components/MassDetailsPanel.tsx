@@ -10,26 +10,26 @@ const formatMeters = (value: number): string => {
 
 export const MassDetailsPanel = ({ selectedMass }: MassDetailsPanelProps) => {
   return (
-    <aside aria-label="Selected mass details">
-      <h3>Mass Details</h3>
+    <aside aria-label="Selected mass details" className="rounded-lg border border-border bg-card p-4 space-y-3">
+      <h3 className="text-xs font-semibold tracking-tight text-muted-foreground uppercase">Mass Details</h3>
 
       {selectedMass ? (
-        <dl>
-          <div>
-            <dt>Width</dt>
-            <dd>{formatMeters(selectedMass.widthM)}</dd>
-          </div>
-          <div>
-            <dt>Depth</dt>
-            <dd>{formatMeters(selectedMass.depthM)}</dd>
-          </div>
-          <div>
-            <dt>Height</dt>
-            <dd>{formatMeters(selectedMass.heightM)}</dd>
-          </div>
+        <dl className="space-y-2">
+          {([
+            ["Width", selectedMass.widthM],
+            ["Depth", selectedMass.depthM],
+            ["Height", selectedMass.heightM]
+          ] as const).map(([label, value]) => (
+            <div key={label} className="flex items-center justify-between">
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="text-sm font-medium tabular-nums">{formatMeters(value)}</dd>
+            </div>
+          ))}
         </dl>
       ) : (
-        <p>Select the generated mass to inspect read-only dimensions.</p>
+        <p className="text-xs text-muted-foreground/60">
+          Click the massing to inspect dimensions.
+        </p>
       )}
     </aside>
   );

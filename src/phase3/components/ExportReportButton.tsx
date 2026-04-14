@@ -33,7 +33,14 @@ export const ExportReportButton = ({
   };
 
   return (
-    <button type="button" onClick={onExportClick}>
+    <button
+      type="button"
+      onClick={onExportClick}
+      className="w-full rounded-lg border border-border bg-card px-4 py-2.5 text-xs font-medium text-foreground hover:bg-muted/50 transition-colors flex items-center justify-center gap-2"
+    >
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="text-muted-foreground">
+        <path d="M7 2v7m0 0L4.5 6.5M7 9l2.5-2.5M2 11h10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
       Export Engineering Report
     </button>
   );

@@ -9,6 +9,7 @@ import type {
   ParseStatus
 } from "../../phase4/ai/types";
 import { mergeParsedDraft } from "../../phase4/ai/mergeParsedDraft";
+import { DEMO_BRIEF_TEXT } from "../../phase4/ai/demoParseBrief";
 
 export interface InputFlowState {
   currentMode: InputMode;
@@ -31,7 +32,7 @@ export const createInitialInputFlowState = (): InputFlowState => ({
   quickStartReady: true,
   draft: createMidRiseSampleInput(),
   draftFieldSources: {},
-  aiBriefText: "",
+  aiBriefText: DEMO_BRIEF_TEXT,
   parseStatus: "idle",
   lastParseRequestedAtIso: null,
   lastParseAtIso: null,

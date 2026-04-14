@@ -1,17 +1,12 @@
-import { useEffect, useMemo, useRef } from "react";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { useEffect, useRef } from "react";
+import * as OBC from "@thatopen/components";
+import * as OBF from "@thatopen/components-front";
 import {
-  AmbientLight,
   BoxGeometry,
   Color,
-  DirectionalLight,
   Mesh,
   MeshStandardMaterial,
-  PerspectiveCamera,
-  Raycaster,
-  Scene,
-  Vector2,
-  WebGLRenderer
+  Vector2
 } from "three";
 import type { MassingDescriptor } from "../../phase2/massing/types";
 import {
@@ -26,22 +21,35 @@ import {
 
 interface Phase3ViewerProps {
   descriptor: MassingDescriptor;
+  measureEnabled?: boolean;
+  projectionMode?: ViewerProjectionMode;
   onSelectionChange?: (selection: SelectedMass | null) => void;
   onSnapshotReady?: (capture: () => string) => void;
 }
 
-const PREVIEW_WIDTH = 640;
-const PREVIEW_HEIGHT = 360;
+export type ViewerProjectionMode = "Perspective" | "Orthographic";
+
+const toNormalizedPointer = (event: PointerEvent, canvas: HTMLCanvasElement): Vector2 => {
+  const rect = canvas.getBoundingClientRect();
+  return new Vector2(
+    ((event.clientX - rect.left) / rect.width) * 2 - 1,
+    -((event.clientY - rect.top) / rect.height) * 2 + 1
+  );
+};
 
 export const Phase3Viewer = ({
   descriptor,
+  measureEnabled = false,
+  projectionMode = "Perspective",
   onSelectionChange,
   onSnapshotReady
 }: Phase3ViewerProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const interactionRef = useRef<ViewerInteractionState>(createInitialViewerInteractionState());
-  const raycaster = useMemo(() => new Raycaster(), []);
-  const pointer = useMemo(() => new Vector2(), []);
+  const worldRef = useRef<
+    OBC.SimpleWorld<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBF.PostproductionRenderer> | null
+  >(null);
+  const measurementRef = useRef<OBF.LengthMeasurement | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -50,92 +58,140 @@ export const Phase3Viewer = ({
       return;
     }
 
-    const scene = new Scene();
-    scene.background = new Color("#f1f5f9");
+    const components = new OBC.Components();
+    const worlds = components.get(OBC.Worlds);
+    const world = worlds.create<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBF.PostproductionRenderer>();
+    world.scene = new OBC.SimpleScene(components);
+    world.scene.setup();
+    world.scene.three.background = new Color("#111827");
+    world.renderer = new OBF.PostproductionRenderer(components, container);
+    world.camera = new OBC.OrthoPerspectiveCamera(components);
+    worldRef.current = world;
 
-    const camera = new PerspectiveCamera(52, PREVIEW_WIDTH / PREVIEW_HEIGHT, 0.1, 1200);
-    const fit = computeFitCamera(descriptor);
-    camera.position.set(fit.position.x, fit.position.y, fit.position.z);
-    camera.lookAt(fit.target.x, fit.target.y, fit.target.z);
+    if (!world.renderer) {
+      throw new Error("Phase3 viewer renderer failed to initialize.");
+    }
 
-    const ambientLight = new AmbientLight("#ffffff", 0.75);
-    scene.add(ambientLight);
+    const renderer = world.renderer;
+    const outlineColor = new Color("#6d9fff");
+    const updateSelectionOutline = (isSelected: boolean) => {
+      const postproduction = renderer.postproduction;
+      postproduction.enabled = true;
+      postproduction.outlinesEnabled = isSelected;
+      postproduction.outlinePass.outlineColor = outlineColor;
+      postproduction.outlinePass.fillColor = outlineColor;
+      postproduction.outlinePass.fillOpacity = isSelected ? 0.18 : 0;
+      postproduction.outlinePass.thickness = 1.4;
+    };
 
-    const directionalLight = new DirectionalLight("#ffffff", 0.95);
-    directionalLight.position.set(24, 30, 20);
-    scene.add(directionalLight);
+    components.onInit.add(() => {
+      updateSelectionOutline(false);
+    });
+    components.init();
 
     const geometry = new BoxGeometry(
       descriptor.dimensions.widthM,
       descriptor.dimensions.heightM,
       descriptor.dimensions.depthM
     );
-    const material = new MeshStandardMaterial({ color: "#0f172a" });
+    const material = new MeshStandardMaterial({ color: "#334155" });
     const massMesh = new Mesh(geometry, material);
     massMesh.name = MASS_ID;
     massMesh.position.set(descriptor.position.xM, descriptor.position.yM, descriptor.position.zM);
-    scene.add(massMesh);
+    world.scene.three.add(massMesh);
 
-    const renderer = new WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(window.devicePixelRatio);
-    renderer.setSize(PREVIEW_WIDTH, PREVIEW_HEIGHT, false);
+    const fit = computeFitCamera(descriptor);
+    void world.camera.controls.setLookAt(
+      fit.position.x,
+      fit.position.y,
+      fit.position.z,
+      fit.target.x,
+      fit.target.y,
+      fit.target.z
+    );
+    void world.camera.projection.set(projectionMode);
 
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(fit.target.x, fit.target.y, fit.target.z);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.update();
+    const raycaster = components.get(OBC.Raycasters).get(world);
 
-    const selectedMaterial = new MeshStandardMaterial({ color: "#1d4ed8" });
-    const setMeshSelected = (isSelected: boolean) => {
-      massMesh.material = isSelected ? selectedMaterial : material;
-    };
+    const measurement = components.get(OBF.LengthMeasurement);
+    measurement.world = world;
+    measurement.mode = "edge";
+    measurement.units = "m";
+    measurement.rounding = 2;
+    measurement.color = outlineColor;
+    measurement.enabled = measureEnabled;
+    measurementRef.current = measurement;
 
-    const draw = () => {
-      controls.update();
-      renderer.render(scene, camera);
-    };
+    const handlePointerDown = async (event: PointerEvent) => {
+      const result = await raycaster.castRay({
+        items: [massMesh],
+        position: toNormalizedPointer(event, renderer.three.domElement)
+      });
+      const isSelected = result?.object === massMesh;
 
-    const handlePointerDown = (event: MouseEvent) => {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
-      raycaster.setFromCamera(pointer, camera);
-      const intersections = raycaster.intersectObject(massMesh, false);
-
-      if (intersections.length > 0) {
+      if (isSelected) {
         interactionRef.current = setSelectedMass(interactionRef.current, MASS_ID);
-        setMeshSelected(true);
+        updateSelectionOutline(true);
         onSelectionChange?.(createSelectedMass(descriptor));
       } else {
         interactionRef.current = setSelectedMass(interactionRef.current, null);
-        setMeshSelected(false);
+        updateSelectionOutline(false);
         onSelectionChange?.(null);
       }
-
-      draw();
     };
 
-    renderer.domElement.addEventListener("pointerdown", handlePointerDown);
+    const handleDoubleClick = () => {
+      if (measurement.enabled) {
+        void measurement.create();
+      }
+    };
 
-    container.innerHTML = "";
-    container.appendChild(renderer.domElement);
-    draw();
+    renderer.three.domElement.addEventListener("pointerdown", handlePointerDown);
+    renderer.three.domElement.addEventListener("dblclick", handleDoubleClick);
 
-    onSnapshotReady?.(() => renderer.domElement.toDataURL("image/png"));
+    onSnapshotReady?.(() => world.renderer.three.domElement.toDataURL("image/png"));
 
     return () => {
-      renderer.domElement.removeEventListener("pointerdown", handlePointerDown);
-      controls.dispose();
+      renderer.three.domElement.removeEventListener("pointerdown", handlePointerDown);
+      renderer.three.domElement.removeEventListener("dblclick", handleDoubleClick);
+      interactionRef.current = setSelectedMass(interactionRef.current, null);
+      onSelectionChange?.(null);
       geometry.dispose();
       material.dispose();
-      selectedMaterial.dispose();
-      renderer.dispose();
-      scene.remove(massMesh);
+      world.scene.three.remove(massMesh);
+      try {
+        components.dispose();
+      } catch {
+        // @thatopen's dispose order is fragile — measurement
+        // internally accesses world during teardown.
+      }
+      measurementRef.current = null;
+      worldRef.current = null;
       container.innerHTML = "";
     };
-  }, [descriptor, onSelectionChange, onSnapshotReady, pointer, raycaster]);
+  }, [descriptor, onSelectionChange, onSnapshotReady]);
 
-  return <div ref={containerRef} aria-label="Phase 3 viewer" />;
+  useEffect(() => {
+    const measurement = measurementRef.current;
+    if (!measurement) {
+      return;
+    }
+    measurement.enabled = measureEnabled;
+  }, [measureEnabled]);
+
+  useEffect(() => {
+    const world = worldRef.current;
+    if (!world) {
+      return;
+    }
+    void world.camera.projection.set(projectionMode);
+  }, [projectionMode]);
+
+  return (
+    <div
+      ref={containerRef}
+      aria-label="Phase 3 viewer"
+      style={{ width: "100%", aspectRatio: "16 / 9", minHeight: 320 }}
+    />
+  );
 };

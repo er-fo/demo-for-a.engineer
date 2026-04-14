@@ -1,270 +1,254 @@
 import { useMemo, useState } from "react";
-import type { ActiveInputSnapshot, InputDraft, InputMode } from "../contracts/inputFlow";
+import type { ActiveInputSnapshot, InputDraft } from "../contracts/inputFlow";
 import { validateDraft } from "../input/validateDraft";
-import {
-  completeAiBriefParse,
-  confirmReset,
-  createInitialInputFlowState,
-  failAiBriefParse,
-  requestReset,
-  setMode,
-  startAiBriefParse,
-  updateDraft
-} from "../state/inputFlowState";
 import type { ParseBrief } from "../../phase4/ai/parseBriefService";
 import type { ParseErrorDetail } from "../../phase4/ai/types";
+import type { DraftFieldSources } from "../../phase4/ai/types";
+import { DEMO_BRIEF_TEXT } from "../../phase4/ai/demoParseBrief";
+import { createMidRiseSampleInput } from "../samples/midRiseSample";
 
 interface InputWorkspaceProps {
   onGenerate: (snapshot: ActiveInputSnapshot) => void;
-  onParseBrief?: ParseBrief;
+  onParseBrief: ParseBrief;
 }
 
-const RESET_CONFIRMATION_COPY =
-  "Reset all current values and start over? This cannot be undone.";
+type Phase = "brief" | "fields";
+type ParseStatus = "idle" | "loading" | "error";
 
 const toNumber = (value: string): number => Number(value);
 
 export const InputWorkspace = ({ onGenerate, onParseBrief }: InputWorkspaceProps) => {
-  const [state, setState] = useState(createInitialInputFlowState);
-  const validation = useMemo(() => validateDraft(state.draft), [state.draft]);
-  const defaultParseBrief: ParseBrief = async () => ({
-    status: "error",
-    error: {
-      code: "PARSE_UNAVAILABLE",
-      message: "AI parsing is not configured for this build."
-    }
-  });
-  const parseBrief = onParseBrief ?? defaultParseBrief;
+  const [phase, setPhase] = useState<Phase>("brief");
+  const [briefText, setBriefText] = useState(DEMO_BRIEF_TEXT);
+  const [parseStatus, setParseStatus] = useState<ParseStatus>("idle");
+  const [parseError, setParseError] = useState<ParseErrorDetail | null>(null);
+  const [draft, setDraft] = useState<InputDraft>(createMidRiseSampleInput);
+  const [fieldSources, setFieldSources] = useState<DraftFieldSources>({});
 
-  const resolveParseError = (error: unknown): ParseErrorDetail => {
-    if (error instanceof Error) {
-      return {
+  const validation = useMemo(() => validateDraft(draft), [draft]);
+
+  const onFieldChange = <K extends keyof InputDraft>(field: K, value: InputDraft[K]) => {
+    setFieldSources((s) => ({ ...s, [field]: "user" }));
+    setDraft((d) => ({ ...d, [field]: value }));
+  };
+
+  const runParse = async () => {
+    if (parseStatus === "loading" || briefText.trim().length === 0) return;
+
+    setParseStatus("loading");
+    setParseError(null);
+
+    try {
+      const result = await onParseBrief({ briefText });
+
+      if (result.status === "success") {
+        setDraft((current) => ({ ...current, ...result.parsedPatch }));
+        setFieldSources(
+          Object.fromEntries(
+            Object.keys(result.parsedPatch).map((k) => [k, "ai" as const])
+          )
+        );
+        setParseStatus("idle");
+        setPhase("fields");
+        return;
+      }
+
+      setParseStatus("error");
+      setParseError(result.error);
+    } catch (error) {
+      setParseStatus("error");
+      setParseError({
         code: "PARSE_EXCEPTION",
-        message: error.message
-      };
+        message: error instanceof Error ? error.message : "Unexpected error"
+      });
     }
-
-    return {
-      code: "PARSE_EXCEPTION",
-      message: "Unexpected parse error"
-    };
-  };
-
-  const applyMode = (mode: InputMode) => {
-    setState((current) => setMode(current, mode));
-  };
-
-  const onFieldChange = <K extends keyof InputDraft>(
-    field: K,
-    value: InputDraft[K]
-  ): void => {
-    setState((current) => updateDraft(current, { [field]: value }));
-  };
-
-  const onReset = () => {
-    const confirmed = window.confirm(`Reset Inputs: ${RESET_CONFIRMATION_COPY}`);
-    setState((current) => {
-      const pending = requestReset(current);
-      return confirmReset(pending, confirmed);
-    });
   };
 
   const onGenerateClick = () => {
-    if (!validation.canGenerate) {
-      return;
-    }
-
+    if (!validation.canGenerate) return;
     onGenerate({
       input: validation.parsed,
-      sourceMode: state.currentMode,
+      sourceMode: "ai-brief",
       updatedAtIso: new Date().toISOString()
     });
   };
 
-  const runParse = async (briefText: string) => {
-    if (state.parseStatus === "loading" || briefText.trim().length === 0) {
-      return;
-    }
-
-    const requestedAtIso = new Date().toISOString();
-    setState((current) =>
-      startAiBriefParse(current, {
-        briefText,
-        requestedAtIso
-      })
-    );
-
-    try {
-      const result = await parseBrief({
-        briefText
-      });
-      const parsedAtIso = new Date().toISOString();
-
-      if (result.status === "success") {
-        setState((current) =>
-          completeAiBriefParse(current, {
-            parsedPatch: result.parsedPatch,
-            parsedAtIso
-          })
-        );
-        return;
-      }
-
-      setState((current) =>
-        failAiBriefParse(current, {
-          failedAtIso: parsedAtIso,
-          error: result.error
-        })
-      );
-    } catch (error) {
-      setState((current) =>
-        failAiBriefParse(current, {
-          failedAtIso: new Date().toISOString(),
-          error: resolveParseError(error)
-        })
-      );
-    }
+  const onStartOver = () => {
+    setPhase("brief");
+    setDraft(createMidRiseSampleInput());
+    setFieldSources({});
+    setParseStatus("idle");
+    setParseError(null);
   };
 
   const sourceBadge = (field: keyof InputDraft) => {
-    const source = state.draftFieldSources[field];
+    const source = fieldSources[field];
     if (source === "ai") {
-      return <small>AI parsed</small>;
+      return (
+        <span className="ml-2 inline-flex items-center rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+          AI
+        </span>
+      );
     }
     if (source === "user") {
-      return <small>User edited</small>;
+      return (
+        <span className="ml-2 inline-flex items-center rounded-full bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-400">
+          Edited
+        </span>
+      );
     }
     return null;
   };
 
   return (
-    <section>
-      <h2>Structured Input Workspace</h2>
-      <p>Start with sample values or enter project inputs manually.</p>
-
-      <div>
-        <button
-          type="button"
-          aria-pressed={state.currentMode === "sample"}
-          onClick={() => applyMode("sample")}
-        >
-          Sample
-        </button>
-        <button
-          type="button"
-          aria-pressed={state.currentMode === "manual"}
-          onClick={() => applyMode("manual")}
-        >
-          Manual
-        </button>
-        <button
-          type="button"
-          aria-pressed={state.currentMode === "ai-brief"}
-          onClick={() => applyMode("ai-brief")}
-        >
-          AI Brief
-        </button>
+    <div className="p-5 space-y-5">
+      {/* Step indicator */}
+      <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+        <span className={phase === "brief" ? "text-primary font-semibold" : "text-muted-foreground"}>
+          1. Brief
+        </span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="text-border">
+          <path d="M4.5 3l3 3-3 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className={phase === "fields" ? "text-primary font-semibold" : "text-muted-foreground"}>
+          2. Parameters
+        </span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="text-border">
+          <path d="M4.5 3l3 3-3 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="text-muted-foreground">3. Massing</span>
       </div>
 
-      <article
-        className={state.currentMode === "sample" ? "selected sample-card" : "sample-card"}
-      >
-        <h3>{state.selectedScenario}</h3>
-        <p>Prefilled values are editable before generation.</p>
-        <button type="button" onClick={() => applyMode("sample")}>
-          Quick Start Sample
-        </button>
-      </article>
+      {phase === "brief" && (
+        <>
+          <div>
+            <h2 className="text-sm font-semibold tracking-tight mb-1">Design Brief</h2>
+            <p className="text-xs text-muted-foreground">
+              Describe your building project. We'll extract parameters and pre-fill the fields.
+            </p>
+          </div>
 
-      <section>
-        <label>
-          Project Brief
           <textarea
-            value={state.aiBriefText}
-            onChange={(event) =>
-              setState((current) => ({
-                ...current,
-                aiBriefText: event.target.value
-              }))
-            }
-            onBlur={() => {
-              if (state.currentMode === "ai-brief" && state.parseStatus !== "error") {
-                void runParse(state.aiBriefText);
-              }
-            }}
+            value={briefText}
+            onChange={(e) => setBriefText(e.target.value)}
+            rows={6}
+            placeholder="e.g. 12-storey residential tower, 950 m² footprint, concrete frame..."
+            className="w-full rounded-lg border border-border bg-input/50 px-3 py-2.5 text-sm leading-relaxed placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-ring resize-none"
           />
-        </label>
 
-        <button
-          type="button"
-          disabled={state.parseStatus === "loading"}
-          onClick={() => void runParse(state.aiBriefText)}
-        >
-          Parse Brief
-        </button>
+          {parseStatus === "loading" && (
+            <div className="flex items-center gap-2.5 rounded-lg bg-primary/5 border border-primary/15 px-3 py-2.5">
+              <div className="size-3.5 rounded-full border-2 border-primary/30 border-t-primary animate-spin" />
+              <span className="text-xs text-primary font-medium">Extracting parameters from brief...</span>
+            </div>
+          )}
 
-        {state.parseStatus === "loading" ? <p>Parsing brief…</p> : null}
-        {state.lastParseAtIso ? <p>Last parsed: {state.lastParseAtIso}</p> : null}
-        {state.parseStatus === "error" && state.lastParseError ? (
-          <p>
-            We couldn’t parse this brief right now. [{state.lastParseError.code}]{" "}
-            {state.lastParseError.message}
-            {state.lastParseError.detail ? ` (${state.lastParseError.detail})` : ""}
-          </p>
-        ) : null}
-      </section>
+          {parseStatus === "error" && parseError && (
+            <div className="rounded-lg bg-destructive/10 border border-destructive/20 px-3 py-2.5 text-xs text-destructive space-y-1">
+              <p className="font-medium">Couldn't parse this brief</p>
+              <p className="text-destructive/70">{parseError.message}</p>
+            </div>
+          )}
 
-      <form>
-        <label>
-          Floors
-          {sourceBadge("floors")}
-          <input
-            type="number"
-            value={state.draft.floors}
-            onChange={(event) => onFieldChange("floors", toNumber(event.target.value))}
-          />
-        </label>
-        <label>
-          Footprint Area (m2)
-          {sourceBadge("footprintArea")}
-          <input
-            type="number"
-            value={state.draft.footprintArea.value}
-            onChange={(event) =>
-              onFieldChange("footprintArea", {
-                ...state.draft.footprintArea,
-                value: toNumber(event.target.value)
-              })
-            }
-          />
-        </label>
-        <label>
-          Floor-to-floor Height (m)
-          {sourceBadge("floorToFloorHeight")}
-          <input
-            type="number"
-            value={state.draft.floorToFloorHeight.value}
-            onChange={(event) =>
-              onFieldChange("floorToFloorHeight", {
-                ...state.draft.floorToFloorHeight,
-                value: toNumber(event.target.value)
-              })
-            }
-          />
-        </label>
-      </form>
+          <button
+            type="button"
+            disabled={parseStatus === "loading" || briefText.trim().length === 0}
+            onClick={() => void runParse()}
+            className="w-full rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:pointer-events-none"
+          >
+            {parseStatus === "loading" ? "Analyzing..." : "Generate Parameters"}
+          </button>
+        </>
+      )}
 
-      {!validation.canGenerate ? (
-        <p>We couldn’t generate massing because some inputs are invalid. Fix highlighted fields and try again.</p>
-      ) : null}
+      {phase === "fields" && (
+        <>
+          <div>
+            <h2 className="text-sm font-semibold tracking-tight mb-1">Derived Parameters</h2>
+            <p className="text-xs text-muted-foreground">
+              Pre-filled from your brief. Edit any value before generating.
+            </p>
+          </div>
 
-      <button type="button" onClick={onReset}>
-        Reset Inputs
-      </button>
+          {/* Brief preview */}
+          <div className="rounded-lg border border-border/50 bg-muted/30 px-3 py-2.5">
+            <p className="text-[11px] text-muted-foreground line-clamp-2 italic">"{briefText}"</p>
+          </div>
 
-      <button type="button" disabled={!validation.canGenerate} onClick={onGenerateClick}>
-        Generate Massing
-      </button>
-    </section>
+          {/* Fields */}
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <label className="flex items-center text-xs font-medium text-muted-foreground">
+                Floors{sourceBadge("floors")}
+              </label>
+              <input
+                type="number"
+                value={draft.floors}
+                onChange={(e) => onFieldChange("floors", toNumber(e.target.value))}
+                className="w-full rounded-lg border border-border bg-input/50 px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-1 focus:ring-ring"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="flex items-center text-xs font-medium text-muted-foreground">
+                Footprint Area{sourceBadge("footprintArea")}
+                <span className="ml-auto text-[10px] text-muted-foreground/60">m&sup2;</span>
+              </label>
+              <input
+                type="number"
+                value={draft.footprintArea.value}
+                onChange={(e) =>
+                  onFieldChange("footprintArea", {
+                    ...draft.footprintArea,
+                    value: toNumber(e.target.value)
+                  })
+                }
+                className="w-full rounded-lg border border-border bg-input/50 px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-1 focus:ring-ring"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="flex items-center text-xs font-medium text-muted-foreground">
+                Floor-to-Floor Height{sourceBadge("floorToFloorHeight")}
+                <span className="ml-auto text-[10px] text-muted-foreground/60">m</span>
+              </label>
+              <input
+                type="number"
+                value={draft.floorToFloorHeight.value}
+                onChange={(e) =>
+                  onFieldChange("floorToFloorHeight", {
+                    ...draft.floorToFloorHeight,
+                    value: toNumber(e.target.value)
+                  })
+                }
+                className="w-full rounded-lg border border-border bg-input/50 px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-1 focus:ring-ring"
+              />
+            </div>
+          </div>
+
+          {!validation.canGenerate && (
+            <p className="text-xs text-destructive">Some inputs are invalid. Fix highlighted fields and try again.</p>
+          )}
+
+          <div className="flex gap-2 pt-2">
+            <button
+              type="button"
+              onClick={onStartOver}
+              className="flex-1 rounded-lg border border-border px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+            >
+              Back to Brief
+            </button>
+            <button
+              type="button"
+              disabled={!validation.canGenerate}
+              onClick={onGenerateClick}
+              className="flex-[2] rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:pointer-events-none"
+            >
+              Generate Massing
+            </button>
+          </div>
+        </>
+      )}
+    </div>
   );
 };
